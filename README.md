@@ -21,7 +21,7 @@ Proyek ini dikembangkan oleh **Nexus Diji**. Nama usaha default adalah **ZafScri
 - Beranda dengan hero, isi paket, daftar produk, cara kerja, dan FAQ.
 - Katalog dan detail produk.
 - Checkout dengan validasi nama, email ganda, WhatsApp, dan persetujuan.
-- Halaman pembayaran untuk VA Permata, GoPay, dan QRIS.
+- Halaman pembayaran untuk BSI, CIMB Niaga, BNI, BRI, GoPay, Bank Mandiri, PermataBank, dan QRIS.
 - Halaman status pesanan dan invoice yang bisa dicetak.
 - Halaman syarat dan kebijakan privasi.
 
@@ -584,7 +584,7 @@ Buka `http://localhost:8080`. Build container sudah diuji lewat Vercel Container
 
 1. Buka `/produk`, pilih **Manajemen Stok Barang**, lalu klik **Beli template**.
 2. Isi nama, email, ketik ulang email, nomor WhatsApp, dan centang persetujuan.
-3. Di halaman pembayaran, pilih **VA Permata**, **GoPay**, atau **QRIS**.
+3. Di halaman pembayaran, pilih salah satu metode yang tersedia: **BSI**, **CIMB Niaga**, **BNI**, **BRI**, **GoPay**, **Bank Mandiri**, **PermataBank**, atau **QRIS**.
 4. Pada mode sandbox, klik **Simulasikan pembayaran berhasil**.
 5. Halaman sukses menampilkan status pembayaran dan status email. Buka invoice dari tombol yang tersedia.
 6. Email tidak masuk ke inbox pada mode file. Buka `writable/emails/` untuk melihat HTML email.
@@ -633,7 +633,7 @@ Di Vercel, `php spark` tidak bisa dijalankan dari dashboard. Gunakan endpoint `/
 ## Pengujian yang sudah dilakukan
 
 - Semua halaman publik merespons `200`.
-- Checkout dan pemilihan VA Permata, GoPay, QRIS berhasil.
+- Daftar metode pembayaran checkout mencakup BSI, CIMB Niaga, BNI, BRI, GoPay, Bank Mandiri, PermataBank, dan QRIS.
 - Pesanan baru memakai awalan `INV-` dan invoice `INV/`.
 - Simulasi pembayaran sandbox mengubah status menjadi `paid`.
 - Invoice menampilkan status `LUNAS`.

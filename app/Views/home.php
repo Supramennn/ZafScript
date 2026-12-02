@@ -1,6 +1,5 @@
 <?php
-$featuredFeatures = $featured ? array_slice(product_features($featured['fitur']), 0, 4) : [];
-$faqs             = $faqs ?? [];
+$faqs = $faqs ?? [];
 ?>
 <section class="hero">
     <div class="wrap hero-grid">
@@ -107,16 +106,15 @@ $faqs             = $faqs ?? [];
 <section class="section" id="cara-kerja">
     <div class="wrap feature-grid">
         <div class="feature-copy">
-            <h2>Dibuat untuk pekerjaan berulang, bukan untuk presentasi.</h2>
-            <p>Template mencatat barang masuk dan keluar, lalu menghitung sisa stok. Anda menyalinnya ke Google Drive sendiri, jadi data tetap berada di akun Anda. Panduan deploy disiapkan untuk pembeli yang belum pernah memakai Apps Script.</p>
-            <p>Yang perlu Anda siapkan: akun Google dan waktu untuk mengikuti panduan. Tidak perlu menulis kode.</p>
-            <?php if ($featured !== null && $featuredFeatures !== []): ?>
-                <ul class="feature-check-list" style="margin-top: 24px;">
-                    <?php foreach ($featuredFeatures as $fitur): ?>
-                        <li><?= esc($fitur) ?></li>
-                    <?php endforeach; ?>
-                </ul>
-            <?php endif; ?>
+            <h2>Filosofi ZafScript: alat kerja milik Anda.</h2>
+            <p>ZafScript membuat template untuk pekerjaan yang berulang: mencatat barang masuk dan keluar, menghitung sisa stok, lalu menyiapkan ringkasan. Skrip bekerja di akun Google Anda, bukan di server kami.</p>
+            <p>Modelnya sekali bayar. Tidak ada langganan bulanan, tidak ada kode yang perlu ditulis, dan data tetap berada di berkas yang Anda kendalikan.</p>
+            <ul class="feature-check-list" style="margin-top: 24px;">
+                <li>Pekerjaan berulang diselesaikan skrip</li>
+                <li>Data tetap di akun Google Anda</li>
+                <li>Sekali bayar, akses selamanya</li>
+                <li>Panduan deploy tanpa menulis kode</li>
+            </ul>
         </div>
 
         <div class="steps" aria-label="Empat langkah membeli sampai deploy">

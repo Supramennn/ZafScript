@@ -272,10 +272,28 @@ if (! function_exists('payment_method_label')) {
     function payment_method_label(?string $method): string
     {
         return match ($method) {
-            'permata_va' => 'VA Permata',
+            'bsi_va'     => 'BSI',
+            'cimb_va'    => 'CIMB Niaga',
+            'bni_va'     => 'BNI',
+            'bri_va'     => 'BRI',
             'gopay'      => 'GoPay',
+            'echannel'   => 'Bank Mandiri',
+            'permata_va' => 'PermataBank',
             'qris'       => 'QRIS',
             default      => 'Belum dipilih',
+        };
+    }
+}
+
+if (! function_exists('payment_reference_label')) {
+    function payment_reference_label(?string $method): string
+    {
+        return match ($method) {
+            'bsi_va', 'cimb_va', 'bni_va', 'bri_va', 'permata_va' => 'Nomor virtual account',
+            'echannel' => 'Kode pembayaran Bank Mandiri',
+            'gopay'    => 'Kode pembayaran GoPay',
+            'qris'     => 'Kode simulasi QRIS',
+            default    => 'Referensi pembayaran',
         };
     }
 }

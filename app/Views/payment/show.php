@@ -34,27 +34,23 @@
                 <form action="<?= site_url('pembayaran/' . $order['order_id'] . '/' . $order['access_token'] . '/metode') ?>" method="post">
                     <?= csrf_field() ?>
                     <div class="method-list">
-                        <label class="method-option">
-                            <input type="radio" name="metode" value="permata_va" required>
-                            <span>
-                                <strong>VA Permata</strong>
-                                <span>Transfer dari mobile banking atau internet banking ke nomor virtual account.</span>
-                            </span>
-                        </label>
-                        <label class="method-option">
-                            <input type="radio" name="metode" value="gopay" required>
-                            <span>
-                                <strong>GoPay</strong>
-                                <span>Bayar dari aplikasi GoPay atau halaman pembayaran GoPay.</span>
-                            </span>
-                        </label>
-                        <label class="method-option">
-                            <input type="radio" name="metode" value="qris" required>
-                            <span>
-                                <strong>QRIS</strong>
-                                <span>Pindai kode QRIS dari aplikasi e-wallet atau mobile banking yang mendukung.</span>
-                            </span>
-                        </label>
+                        <?php foreach ($methods as $method): ?>
+                            <?php
+                            $description = match ($method) {
+                                'gopay' => 'Bayar dari aplikasi GoPay atau halaman pembayaran GoPay.',
+                                'echannel' => 'Bayar melalui layanan Mandiri Bill Payment.',
+                                'qris' => 'Pindai kode QRIS dari aplikasi e-wallet atau mobile banking yang mendukung.',
+                                default => 'Bayar menggunakan virtual account ' . payment_method_label($method) . '.',
+                            };
+                            ?>
+                            <label class="method-option">
+                                <input type="radio" name="metode" value="<?= esc($method) ?>" required>
+                                <span>
+                                    <strong><?= esc(payment_method_label($method)) ?></strong>
+                                    <span><?= esc($description) ?></span>
+                                </span>
+                            </label>
+                        <?php endforeach; ?>
                     </div>
                     <button class="btn btn-primary btn-block" type="submit" style="margin-top: 20px;">Buat instruksi pembayaran</button>
                 </form>
@@ -65,13 +61,15 @@
                 <p>Pesanan ini memakai metode <?= esc(payment_method_label($order['payment_method'])) ?>. Selesaikan pembayaran sebelum waktu habis.</p>
                 <p style="margin-top: 10px; color: var(--gold-deep); font-weight: 600;" data-expires="<?= esc(date('c', strtotime($order['expires_at']))) ?>">Menghitung sisa waktu pembayaran...</p>
 
-                <div class="payment-reference">
-                    <div>
-                        <span><?= $order['payment_method'] === 'permata_va' ? 'Nomor virtual account' : ($order['payment_method'] === 'gopay' ? 'Kode pembayaran GoPay' : 'Kode simulasi QRIS') ?></span>
-                        <strong><?= esc($order['payment_reference']) ?></strong>
+                <?php if ($driver === 'sandbox'): ?>
+                    <div class="payment-reference">
+                        <div>
+                            <span><?= esc(payment_reference_label($order['payment_method'])) ?></span>
+                            <strong><?= esc($order['payment_reference']) ?></strong>
+                        </div>
+                        <button class="btn btn-ghost btn-small" type="button" data-copy="<?= esc($order['payment_reference']) ?>">Salin</button>
                     </div>
-                    <button class="btn btn-ghost btn-small" type="button" data-copy="<?= esc($order['payment_reference']) ?>">Salin</button>
-                </div>
+                <?php endif; ?>
 
                 <?php if ($driver === 'sandbox' && $instructions !== []): ?>
                     <ol class="instruction-list">

@@ -8,7 +8,44 @@ use RuntimeException;
 
 class PaymentService
 {
-    public const METHODS = ['permata_va', 'gopay', 'qris'];
+    public const METHODS = [
+        'bsi_va',
+        'cimb_va',
+        'bni_va',
+        'bri_va',
+        'gopay',
+        'echannel',
+        'permata_va',
+        'qris',
+    ];
+
+    public const MIDTRANS_CHANNELS = [
+        'bsi_va'    => ['bsi_va'],
+        'cimb_va'   => ['cimb_va'],
+        'bni_va'    => ['bni_va'],
+        'bri_va'    => ['bri_va'],
+        'gopay'     => ['gopay'],
+        'echannel'  => ['echannel'],
+        'permata_va' => ['permata_va'],
+        'qris'       => ['other_qris'],
+    ];
+
+    public const VA_METHODS = [
+        'bsi_va',
+        'cimb_va',
+        'bni_va',
+        'bri_va',
+        'permata_va',
+    ];
+
+    public const BANK_METHODS = [
+        'bsi_va',
+        'cimb_va',
+        'bni_va',
+        'bri_va',
+        'echannel',
+        'permata_va',
+    ];
 
     /**
      * @return array{driver: string, redirect_url: string, instructions: list<string>, reference: string}
@@ -152,23 +189,23 @@ class PaymentService
 
     public function sandboxInstructions(string $method, string $reference): array
     {
-        return match ($method) {
-            'permata_va' => [
-                'Buka mobile banking atau internet banking Permata.',
-                'Pilih menu transfer ke virtual account.',
-                'Masukkan nomor VA ' . $reference . ' dan nominal yang tertera.',
+        if (in_array($method, self::BANK_METHODS, true)) {
+            return [
+                'Metode ' . payment_method_label($method) . ' dipilih untuk pengujian.',
+                'Gunakan tombol simulasi di bawah untuk menyelesaikan pembayaran uji.',
                 'Mode sandbox: tidak ada uang yang benar-benar ditagih.',
-            ],
+            ];
+        }
+
+        return match ($method) {
             'gopay' => [
-                'Buka aplikasi GoPay di ponsel.',
-                'Pilih menu bayar, lalu masukkan kode ' . $reference . '.',
-                'Periksa nominal, lalu konfirmasi pembayaran.',
+                'GoPay dipilih untuk pengujian dengan referensi ' . $reference . '.',
+                'Gunakan tombol simulasi di bawah untuk menyelesaikan pembayaran uji.',
                 'Mode sandbox: tidak ada uang yang benar-benar ditagih.',
             ],
             'qris' => [
-                'Buka aplikasi e-wallet atau mobile banking yang mendukung QRIS.',
-                'Pilih menu scan QRIS.',
-                'Gunakan kode simulasi ' . $reference . ' pada halaman ini.',
+                'QRIS dipilih untuk pengujian dengan referensi ' . $reference . '.',
+                'Gunakan tombol simulasi di bawah untuk menyelesaikan pembayaran uji.',
                 'Mode sandbox: tidak ada uang yang benar-benar ditagih.',
             ],
             default => [],
@@ -198,12 +235,7 @@ class PaymentService
                 'email'      => $order['email'],
                 'phone'      => $order['whatsapp'],
             ],
-            'enabled_payments' => match ($method) {
-                'permata_va' => ['permata_va'],
-                'gopay'      => ['gopay'],
-                'qris'       => ['other_qris'],
-                default      => [],
-            },
+            'enabled_payments' => self::MIDTRANS_CHANNELS[$method],
             'expiry' => [
                 'unit'     => 'hours',
                 'duration' => (int) $config->expiryHours,
@@ -281,6 +313,14 @@ class PaymentService
             $digits .= (string) random_int(0, 9);
         }
 
-        return $method === 'permata_va' ? '8' . $digits . '000' : 'GOPAY' . $digits;
+        if (in_array($method, self::VA_METHODS, true)) {
+            return '8' . $digits . '000';
+        }
+
+        if ($method === 'echannel') {
+            return 'MANDIRI' . $digits;
+        }
+
+        return 'GOPAY' . $digits;
     }
 }
