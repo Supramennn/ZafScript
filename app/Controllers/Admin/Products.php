@@ -3,6 +3,7 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
+use App\Models\OrderModel;
 use App\Models\ProductModel;
 
 class Products extends BaseController
@@ -106,6 +107,31 @@ class Products extends BaseController
         $model->update($id, ['aktif' => (int) $product['aktif'] === 1 ? 0 : 1]);
 
         return redirect()->to('admin/produk')->with('success', 'Status tampil produk sudah diubah.');
+    }
+
+    public function delete(int $id)
+    {
+        $model   = model(ProductModel::class);
+        $product = $model->find($id);
+
+        if ($product === null) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Produk tidak ditemukan.');
+        }
+
+        $orderCount = model(OrderModel::class)
+            ->where('product_id', $id)
+            ->countAllResults();
+
+        if ($orderCount > 0) {
+            return redirect()->to('admin/produk')->with(
+                'error',
+                'Produk "' . $product['nama'] . '" tidak bisa dihapus karena sudah memiliki ' . $orderCount . ' pesanan. Nonaktifkan produk agar riwayat pesanan dan kirim ulang email tetap aman.'
+            );
+        }
+
+        $model->delete($id);
+
+        return redirect()->to('admin/produk')->with('success', 'Produk "' . $product['nama'] . '" sudah dihapus.');
     }
 
     private function payload(): array

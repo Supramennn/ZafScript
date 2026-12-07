@@ -77,6 +77,10 @@ $visible = count(array_filter($products, static fn (array $product): bool => (in
                                     <?= csrf_field() ?>
                                     <button class="btn btn-quiet" type="submit"><?= (int) $product['aktif'] === 1 ? 'Sembunyikan' : 'Tampilkan' ?></button>
                                 </form>
+                                <form action="<?= site_url('admin/produk/' . $product['id'] . '/hapus') ?>" method="post" data-confirm="<?= esc('Hapus produk "' . $product['nama'] . '"? Tindakan ini tidak bisa dibatalkan.', 'attr') ?>">
+                                    <?= csrf_field() ?>
+                                    <button class="btn btn-danger" type="submit">Hapus</button>
+                                </form>
                             </div>
                         </td>
                     </tr>

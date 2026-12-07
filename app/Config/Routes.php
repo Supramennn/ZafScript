@@ -60,6 +60,7 @@ $routes->group('admin', ['filter' => 'adminauth'], static function (RouteCollect
     $routes->get('produk/(:num)/edit', 'Admin\Products::edit/$1');
     $routes->post('produk/(:num)', 'Admin\Products::update/$1');
     $routes->post('produk/(:num)/toggle', 'Admin\Products::toggle/$1');
+    $routes->post('produk/(:num)/hapus', 'Admin\Products::delete/$1');
 
     $routes->get('pengaturan', 'Admin\Settings::index');
     $routes->post('pengaturan/uji-email', 'Admin\Settings::testEmail');

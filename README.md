@@ -49,7 +49,7 @@ Proyek ini dikembangkan oleh **Nexus Diji**. Nama usaha default adalah **ZafScri
 - Daftar pesanan dengan pencarian dan filter status.
 - Detail pesanan, timeline event, dan log email.
 - Kirim ulang email dan tandai dibayar manual.
-- CRUD produk, pengaturan harga, harga promo, jadwal promo, link akses, dan status tampil.
+- CRUD produk, pengaturan harga, harga promo, jadwal promo, link akses, dan status tampil. Produk yang belum punya pesanan bisa dihapus permanen; produk yang sudah punya pesanan hanya bisa dinonaktifkan agar riwayat dan kirim ulang email tetap aman.
 - Halaman pengaturan integrasi dan kirim email uji.
 
 ### Promo dan diskon

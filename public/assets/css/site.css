@@ -348,6 +348,18 @@ textarea {
     color: var(--ink);
 }
 
+.btn-danger {
+    background: transparent;
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.btn-danger:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fffaf0;
+}
+
 .btn-small {
     min-height: 44px;
     padding: 8px 14px;
