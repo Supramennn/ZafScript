@@ -14,7 +14,7 @@ class Catalog extends BaseController
             'products' => $products,
         ], [
             'title'       => 'Katalog Template Apps Script',
-            'description' => 'Bandingkan template Apps Script untuk manajemen stok: versi dasar, Plus, dan Multi-Gudang. Harga sekali bayar, akses selamanya.',
+            'description' => 'Bandingkan template Apps Script untuk manajemen stok, inventaris, dan gathering. Harga sekali bayar, akses selamanya.',
             'active'      => 'catalog',
             'jsonLd'      => [
                 seo_breadcrumb_schema([

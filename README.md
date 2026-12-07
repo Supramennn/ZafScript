@@ -416,7 +416,7 @@ DATABASE_URL='postgresql://...' DB_DRIVER=Postgre php spark db:seed ProductSeede
 DATABASE_URL='postgresql://...' DB_DRIVER=Postgre php spark migrate:status
 ```
 
-Migrasi membuat tabel commerce dan `ci_sessions`. Seeder mengisi tiga produk contoh. Jika database Neon sudah berisi data, cukup jalankan `php spark migrate`.
+Migrasi membuat tabel commerce dan `ci_sessions`. Seeder mengisi produk contoh. Jika database Neon sudah berisi data, cukup jalankan `php spark migrate`.
 
 ### 3. Hubungkan proyek ke Vercel
 
