@@ -616,7 +616,7 @@ textarea {
 
 .brand-intro-copy {
     width: 100%;
-    max-width: 720px;
+    max-width: 1180px;
     min-width: 0;
     margin-inline: auto;
 }
@@ -662,7 +662,7 @@ textarea {
 .brand-film {
     order: -1;
     width: 100%;
-    max-width: 720px;
+    max-width: 1180px;
     margin: 0;
     min-width: 0;
 }
