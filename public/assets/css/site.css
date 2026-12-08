@@ -607,18 +607,17 @@ textarea {
 
 .brand-intro-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: 30px;
-    max-width: 620px;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+    max-width: 1180px;
     margin-inline: auto;
 }
 
 .brand-intro-copy {
     width: 100%;
-    max-width: 1180px;
+    max-width: none;
     min-width: 0;
-    margin-inline: auto;
 }
 
 .brand-intro-copy h2 {
@@ -662,7 +661,7 @@ textarea {
 .brand-film {
     order: -1;
     width: 100%;
-    max-width: 1180px;
+    max-width: none;
     margin: 0;
     min-width: 0;
 }
@@ -2266,7 +2265,7 @@ textarea {
     }
 
     .brand-film {
-        max-width: 340px;
+        max-width: 620px;
         margin-inline: auto;
     }
 
