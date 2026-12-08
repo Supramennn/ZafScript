@@ -855,6 +855,10 @@
     align-items: start;
 }
 
+.form-grid-single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .form-panel {
     background: var(--paper-2);
     border: 1px solid var(--line);

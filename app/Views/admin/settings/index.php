@@ -1,9 +1,7 @@
 <?php
 $isProduction = $env === 'production';
-$httpsWebhook = str_starts_with($webhookUrl, 'https://');
 $smtpReady    = $mailDriver === 'smtp';
 $midtransKey  = $paymentConfig->midtransServerKey !== '';
-$adminHash    = config('Store')->adminPasswordHash !== '';
 ?>
 <div class="admin-page-head">
     <div>
@@ -47,7 +45,7 @@ $adminHash    = config('Store')->adminPasswordHash !== '';
     </div>
 </div>
 
-<div class="form-grid">
+<div class="form-grid form-grid-single">
     <div>
         <section class="panel panel-accent">
             <div class="panel-head">
@@ -156,71 +154,4 @@ $adminHash    = config('Store')->adminPasswordHash !== '';
         </section>
     </div>
 
-    <div>
-        <section class="panel">
-            <div class="panel-head">
-                <div>
-                    <h2>Kesiapan produksi</h2>
-                    <p>Periksa sebelum website dipakai menerima pembayaran.</p>
-                </div>
-            </div>
-            <div class="panel-body">
-                <ul class="checklist">
-                    <li>
-                        <span class="mark <?= store_has_name() ? 'mark-ok' : 'mark-warn' ?>"><?= store_has_name() ? '&#10003;' : '!' ?></span>
-                        <span><strong>Nama usaha.</strong> Isi <code>STORE_NAME</code> di <code>.env</code> supaya header, invoice, dan email memakai nama yang benar.</span>
-                    </li>
-                    <li>
-                        <span class="mark <?= $isProduction ? 'mark-ok' : 'mark-warn' ?>"><?= $isProduction ? '&#10003;' : '!' ?></span>
-                        <span><strong>Lingkungan produksi.</strong> Set CI_ENVIRONMENT = production agar halaman error tidak menampilkan detail teknis.</span>
-                    </li>
-                    <li>
-                        <span class="mark <?= $paymentDriver === 'midtrans' ? 'mark-ok' : 'mark-warn' ?>"><?= $paymentDriver === 'midtrans' ? '&#10003;' : '!' ?></span>
-                        <span><strong>Midtrans aktif.</strong> Isi server key dan client key, set PAYMENT_DRIVER = midtrans, lalu daftarkan webhook.</span>
-                    </li>
-                    <li>
-                        <span class="mark <?= $paymentConfig->midtransProduction ? 'mark-ok' : 'mark-warn' ?>"><?= $paymentConfig->midtransProduction ? '&#10003;' : '!' ?></span>
-                        <span><strong>Mode produksi Midtrans.</strong> Set MIDTRANS_IS_PRODUCTION = true hanya setelah pengujian sandbox selesai.</span>
-                    </li>
-                    <li>
-                        <span class="mark <?= $smtpReady ? 'mark-ok' : 'mark-warn' ?>"><?= $smtpReady ? '&#10003;' : '!' ?></span>
-                        <span><strong>Email SMTP.</strong> Pakai Gmail App Password, bukan kata sandi akun biasa. Uji pengiriman sebelum menerima pesanan.</span>
-                    </li>
-                    <li>
-                        <span class="mark <?= $httpsWebhook ? 'mark-ok' : 'mark-warn' ?>"><?= $httpsWebhook ? '&#10003;' : '!' ?></span>
-                        <span><strong>Alamat HTTPS.</strong> Midtrans membutuhkan webhook publik yang bisa diakses dari internet. Alamat localhost hanya untuk pengujian lokal.</span>
-                    </li>
-                    <li>
-                        <span class="mark <?= $adminHash ? 'mark-ok' : 'mark-warn' ?>"><?= $adminHash ? '&#10003;' : '!' ?></span>
-                        <span><strong>Kata sandi admin.</strong> Ganti APP_ADMIN_PASSWORD_HASH dengan hash baru sebelum website dibuka.</span>
-                    </li>
-                    <li>
-                        <span class="mark mark-warn">!</span>
-                        <span><strong>Link produk.</strong> Pastikan semua link template sudah diganti dari example.com dan bisa dibuka tanpa login.</span>
-                    </li>
-                    <li>
-                        <span class="mark mark-warn">!</span>
-                        <span><strong>Cadangan database.</strong> Siapkan backup harian untuk tabel orders dan email_logs.</span>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="panel" style="margin-top: 22px;">
-            <div class="panel-head">
-                <div>
-                    <h2>Cara mengubah konfigurasi</h2>
-                </div>
-            </div>
-            <div class="panel-body">
-                <ol class="checklist" style="list-style: decimal; padding-left: 18px;">
-                    <li>Buka berkas <code>.env</code> di folder proyek pada server.</li>
-                    <li>Ubah nilai yang diperlukan, misalnya MIDTRANS_SERVER_KEY atau MAIL_SMTP_PASS.</li>
-                    <li>Simpan berkas, lalu muat ulang halaman ini untuk memeriksa status.</li>
-                    <li>Untuk perubahan konfigurasi PHP, restart layanan PHP-FPM atau web server.</li>
-                </ol>
-                <p class="form-hint">Jangan mengirim isi <code>.env</code> lewat chat atau email. Berkas itu berisi kunci pembayaran dan kata sandi email.</p>
-            </div>
-        </section>
-    </div>
 </div>
