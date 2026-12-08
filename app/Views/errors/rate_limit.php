@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_url('assets/css/site.css') ?>">
+    <link rel="stylesheet" href="<?= asset_url('assets/css/site.css') ?>">
 </head>
 <body class="site-body">
 <main id="main" class="wrap-narrow prose" style="padding: 72px 0;">

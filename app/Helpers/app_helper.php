@@ -2,6 +2,20 @@
 
 use Config\Store;
 
+if (! function_exists('asset_url')) {
+    /**
+     * URL aset statis dengan versi mtime agar cache immutable tidak basi.
+     */
+    function asset_url(string $path): string
+    {
+        $path = ltrim($path, '/');
+        $file = FCPATH . $path;
+        $version = is_file($file) ? filemtime($file) : false;
+
+        return base_url($path) . ($version !== false ? '?v=' . $version : '');
+    }
+}
+
 if (! function_exists('store')) {
     function store(): Store
     {

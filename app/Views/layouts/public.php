@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_url('assets/css/site.css') ?>">
+    <link rel="stylesheet" href="<?= asset_url('assets/css/site.css') ?>">
     <?php $jsonLdOutput = seo_json_ld($jsonLd); ?>
     <?php if ($jsonLdOutput !== ''): ?>
         <script type="application/ld+json"><?= $jsonLdOutput ?></script>
@@ -129,6 +129,6 @@
     </div>
 </footer>
 
-<script src="<?= base_url('assets/js/site.js') ?>" defer></script>
+<script src="<?= asset_url('assets/js/site.js') ?>" defer></script>
 </body>
 </html>
