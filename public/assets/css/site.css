@@ -607,8 +607,8 @@ textarea {
 
 .brand-intro-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: 56px;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: 68px;
     align-items: center;
 }
 
