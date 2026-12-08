@@ -49,6 +49,7 @@ Ukuran judul memakai `clamp()` agar tetap proporsional dari ponsel sampai deskto
 ## Layout publik
 
 - Hero asimetris: narasi di kiri, panel "Isi paket" di kanan. Panel memakai garis horisontal seperti buku catatan, bukan kartu dengan ikon.
+- Bagian perkenalan menampilkan film branding 60 detik di bingkai seperti halaman cetak. Video tidak autoplay dan baru diunduh saat diputar; poster menjadi gambar awal.
 - Strip fakta empat kolom dengan garis pemisah, menggantikan deretan kartu statistik.
 - Daftar produk memakai baris ledger: nama, kompleksitas, harga, dan tautan. Bukan grid tiga kartu yang seragam.
 - Halaman detail memakai dua kolom: isi produk dan kartu beli yang menempel saat scroll di desktop.

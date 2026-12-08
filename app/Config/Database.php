@@ -205,7 +205,7 @@ class Database extends Config
     }
 
     /**
-     * Supports Neon/PostgreSQL without dotted environment variable names,
+     * Supports PostgreSQL connection URLs without dotted environment variable names,
      * which are awkward to set in Vercel.
      */
     private function applyEnvironmentOverrides(): void

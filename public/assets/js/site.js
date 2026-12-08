@@ -37,6 +37,8 @@
         var selector = [
             ".site-body .fact",
             ".site-body .section-head",
+            ".site-body .brand-intro-copy",
+            ".site-body .brand-film",
             ".site-body .product-row",
             ".site-body .step",
             ".site-body .faq details",

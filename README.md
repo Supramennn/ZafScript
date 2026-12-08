@@ -321,14 +321,14 @@ Ekspor tidak memuat `access_token` atau isi payload webhook.
 | `STORE_EMAIL` | Email kontak yang tampil di invoice dan footer |
 | `STORE_ADDRESS` | Alamat usaha di invoice dan email |
 | `INVOICE_PREFIX` | Awalan nomor invoice, default `INV` |
-| `DATABASE_URL` | Connection string Neon; `DATABASE_URL_UNPOOLED` dipakai lebih dulu bila ada |
+| `DATABASE_URL` | Connection string PostgreSQL seperti Supabase atau Neon; `DATABASE_URL_UNPOOLED` dipakai lebih dulu bila ada |
 | `DB_DRIVER` | `Postgre`, `MySQLi`, atau `SQLite3` |
 | `DB_HOST` | Host database bila tidak memakai `DATABASE_URL` |
 | `DB_PORT` | Port database, default 5432 untuk PostgreSQL |
 | `DB_DATABASE` | Nama database |
 | `DB_USERNAME` | User database |
 | `DB_PASSWORD` | Kata sandi database |
-| `DB_SSLMODE` | Mode SSL PostgreSQL, isi `require` untuk Neon |
+| `DB_SSLMODE` | Mode SSL PostgreSQL, isi `require` bila diwajibkan provider |
 | `DB_DEBUG` | `false` di produksi agar detail error tidak tampil |
 | `SESSION_DRIVER` | `file` untuk lokal, `database` untuk Vercel |
 | `SESSION_TABLE` | Nama tabel sesi, default `ci_sessions` |
@@ -373,6 +373,13 @@ Berkas deploy yang sudah disiapkan:
 - `docker/php.ini`: konfigurasi produksi.
 - `app/Database/Migrations/2026-11-14-000001_CreateCiSessionsTable.php`: tabel `ci_sessions`.
 - `.env.example`: daftar variabel produksi.
+
+### Menggunakan Supabase
+
+1. Buat project di Supabase. Project sudah menyediakan database PostgreSQL `postgres`.
+2. Dari **Connect**, salin connection string **Session pooler** dan simpan sebagai `DATABASE_URL`. Gunakan Session pooler pada port `5432`; jangan gunakan Transaction pooler pada port `6543` karena sesi aplikasi memakai PostgreSQL advisory locks.
+3. Pastikan `DB_DRIVER = Postgre` dan `DB_SSLMODE = require`. Connection string Supabase harus menyertakan password database dan `sslmode=require`; jangan commit atau bagikan string tersebut.
+4. Jalankan migrasi dari folder proyek dengan `php spark migrate` untuk membuat tabel aplikasi dan sesi. Verifikasi dengan `php spark migrate:status`.
 
 ### 1. Siapkan Neon
 

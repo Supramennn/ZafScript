@@ -66,6 +66,42 @@ $faqs = $faqs ?? [];
     </div>
 </div>
 
+<section class="section section-tight brand-intro" id="perkenalan" aria-labelledby="perkenalan-title">
+    <div class="wrap brand-intro-grid">
+        <div class="brand-intro-copy">
+            <h2 id="perkenalan-title">Kenalan dengan ZafScript.</h2>
+            <p class="brand-intro-lede">Video 60 detik tentang arti simbol kami, cara data berpindah antara web app dan Google Sheets, serta prinsip yang dipakai di setiap template.</p>
+            <ul class="brand-intro-points">
+                <li>
+                    <strong>Simbol Z dan S</strong>
+                    <span>Garis tak terputus yang membentuk inisial Z dan S, tanda otomatisasi yang berjalan konsisten.</span>
+                </li>
+                <li>
+                    <strong>Data tetap di akun Anda</strong>
+                    <span>Spreadsheet tersimpan di Google Drive Anda, bukan di server ZafScript.</span>
+                </li>
+                <li>
+                    <strong>Web app dan Sheets</strong>
+                    <span>Pertukaran data dua arah secara real-time, tanpa menyalin ulang.</span>
+                </li>
+            </ul>
+        </div>
+
+        <figure class="brand-film">
+            <div class="brand-film-frame">
+                <video controls playsinline preload="none" width="1920" height="1080" poster="<?= base_url('assets/video/zafscript-perkenalan-poster.jpg') ?>" aria-label="Film perkenalan ZafScript, 60 detik">
+                    <source src="<?= base_url('assets/video/zafscript-perkenalan.mp4') ?>" type="video/mp4">
+                    Browser Anda tidak mendukung pemutar video. <a href="<?= base_url('assets/video/zafscript-perkenalan.mp4') ?>">Unduh video perkenalan</a>.
+                </video>
+            </div>
+            <figcaption>
+                <span>Film perkenalan ZafScript</span>
+                <span>60 detik</span>
+            </figcaption>
+        </figure>
+    </div>
+</section>
+
 <section class="section" id="produk">
     <div class="wrap">
         <div class="section-head">
