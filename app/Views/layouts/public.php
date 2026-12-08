@@ -57,7 +57,7 @@
             </span>
             <span class="brand-text">
                 <?= esc(store_name()) ?>
-                <small>Template Apps Script</small>
+                <small>Web App & Automation</small>
             </span>
         </a>
 

@@ -744,6 +744,10 @@ textarea {
     align-items: start;
 }
 
+.feature-grid-steps {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .feature-copy {
     min-width: 0;
 }

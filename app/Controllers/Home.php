@@ -47,8 +47,8 @@ class Home extends BaseController
             'featured' => $featured,
             'faqs'     => $faqs,
         ], [
-            'title'       => 'Template Apps Script Siap Pakai',
-            'description' => 'Template Google Sheets dan web app Apps Script siap pakai untuk otomatisasi usaha. Bayar sekali, akses selamanya.',
+            'title'       => 'Web App & Automation',
+            'description' => 'Aplikasi web siap pakai berbasis Google Sheets & Apps Script untuk aktivitas harian hingga pekerjaan Anda. Seluruh data tersimpan aman di Google Drive pribadi Anda dan dilengkapi panduan pasang langkah demi langkah—cukup bayar sekali untuk akses selamanya, tanpa biaya langganan bulanan.',
             'active'      => 'home',
             'jsonLd'      => [seo_faq_schema($faqs)],
         ]);

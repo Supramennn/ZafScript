@@ -69,21 +69,14 @@ $faqs = $faqs ?? [];
 <section class="section section-tight brand-intro" id="perkenalan" aria-labelledby="perkenalan-title">
     <div class="wrap brand-intro-grid">
         <div class="brand-intro-copy">
-            <h2 id="perkenalan-title">Kenalan dengan ZafScript.</h2>
-            <p class="brand-intro-lede">Video 60 detik tentang arti simbol kami, cara data berpindah antara web app dan Google Sheets, serta prinsip yang dipakai di setiap template.</p>
-            <ul class="brand-intro-points">
-                <li>
-                    <strong>Simbol Z dan S</strong>
-                    <span>Garis tak terputus yang membentuk inisial Z dan S, tanda otomatisasi yang berjalan konsisten.</span>
-                </li>
-                <li>
-                    <strong>Data tetap di akun Anda</strong>
-                    <span>Spreadsheet tersimpan di Google Drive Anda, bukan di server ZafScript.</span>
-                </li>
-                <li>
-                    <strong>Web app dan Sheets</strong>
-                    <span>Pertukaran data dua arah secara real-time, tanpa menyalin ulang.</span>
-                </li>
+            <h2 id="perkenalan-title">Filosofi ZafScript: alat kerja milik Anda.</h2>
+            <p class="brand-intro-lede">ZafScript membuat template untuk pekerjaan yang berulang: mencatat barang masuk dan keluar, menghitung sisa stok, lalu menyiapkan ringkasan. Skrip bekerja di akun Google Anda, bukan di server kami.</p>
+            <p class="brand-intro-lede">Modelnya sekali bayar. Tidak ada langganan bulanan, tidak ada kode yang perlu ditulis, dan data tetap berada di berkas yang Anda kendalikan.</p>
+            <ul class="feature-check-list" style="margin-top: 24px;">
+                <li>Pekerjaan berulang diselesaikan skrip</li>
+                <li>Data tetap di akun Google Anda</li>
+                <li>Sekali bayar, akses selamanya</li>
+                <li>Panduan deploy tanpa menulis kode</li>
             </ul>
         </div>
 
@@ -140,19 +133,7 @@ $faqs = $faqs ?? [];
 </section>
 
 <section class="section" id="cara-kerja">
-    <div class="wrap feature-grid">
-        <div class="feature-copy">
-            <h2>Filosofi ZafScript: alat kerja milik Anda.</h2>
-            <p>ZafScript membuat template untuk pekerjaan yang berulang: mencatat barang masuk dan keluar, menghitung sisa stok, lalu menyiapkan ringkasan. Skrip bekerja di akun Google Anda, bukan di server kami.</p>
-            <p>Modelnya sekali bayar. Tidak ada langganan bulanan, tidak ada kode yang perlu ditulis, dan data tetap berada di berkas yang Anda kendalikan.</p>
-            <ul class="feature-check-list" style="margin-top: 24px;">
-                <li>Pekerjaan berulang diselesaikan skrip</li>
-                <li>Data tetap di akun Google Anda</li>
-                <li>Sekali bayar, akses selamanya</li>
-                <li>Panduan deploy tanpa menulis kode</li>
-            </ul>
-        </div>
-
+    <div class="wrap feature-grid feature-grid-steps">
         <div class="steps" aria-label="Empat langkah membeli sampai deploy">
             <div class="step">
                 <div class="step-number" aria-hidden="true"></div>
