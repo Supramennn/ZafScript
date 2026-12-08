@@ -21,7 +21,7 @@ $persen     = product_discount_percent($product);
         <h1><?= esc($product['nama']) ?></h1>
         <div class="complexity">
             <span class="badge badge-<?= complexity_tone($product['tingkat_kompleksitas']) ?>"><?= esc($product['tingkat_kompleksitas']) ?></span>
-            <span>Template Google Sheets dan web app Apps Script</span>
+            <span>Template web Apps Script</span>
         </div>
 
         <?php if (! empty($product['gambar'])): ?>

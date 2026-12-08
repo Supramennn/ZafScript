@@ -4,10 +4,10 @@ $faqs = $faqs ?? [];
 <section class="hero">
     <div class="wrap hero-grid">
         <div class="hero-copy">
-            <h1>Otomatisasi usaha dengan template Apps Script.</h1>
-            <p class="lede">Template siap salin ke akun Google Anda, lengkap dengan web app dan panduan deploy. Bayar sekali, akses selamanya. Invoice dan link akses dikirim ke email setelah pembayaran terverifikasi.</p>
+            <h1>Aplikasi web siap pakai berbasis Google Sheets & Apps Script.</h1>
+            <p class="lede">Kelola aktivitas harian hingga pekerjaan Anda lebih rapi tanpa kerumitan coding maupun biaya server. Seluruh data tersimpan aman di Google Drive pribadi Anda dan dilengkapi panduan pasang langkah demi langkah—cukup bayar sekali untuk akses selamanya, tanpa biaya langganan bulanan.</p>
             <div class="hero-actions">
-                <a class="btn btn-primary" href="<?= site_url('produk') ?>">Lihat katalog template</a>
+                <a class="btn btn-primary" href="<?= site_url('produk') ?>">Lihat katalog Aplikasi</a>
                 <a class="btn btn-ghost" href="<?= site_url('status') ?>">Cek status pesanan</a>
             </div>
             <div class="hero-facts">
