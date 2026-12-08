@@ -607,10 +607,10 @@ textarea {
 
 .brand-intro-grid {
     display: grid;
-    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
     gap: 56px;
     align-items: center;
-    max-width: 940px;
+    max-width: 880px;
     margin-inline: auto;
 }
 
@@ -659,7 +659,7 @@ textarea {
 .brand-film {
     order: -1;
     width: 100%;
-    max-width: 340px;
+    max-width: 280px;
     margin: 0;
     min-width: 0;
 }
@@ -2264,6 +2264,7 @@ textarea {
 
     .brand-film {
         order: 0;
+        max-width: 340px;
         margin-inline: auto;
     }
 
