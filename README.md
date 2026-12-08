@@ -206,7 +206,7 @@ Yang sudah berjalan:
 Langkah aktivasi:
 
 1. Pastikan `STORE_NAME` berisi nama final, saat ini `ZafScript`. Jangan memakai teks contoh `Nama Toko Anda`, karena teks itu ikut masuk ke title dan schema.
-2. Isi `APP_BASE_URL` dengan domain produksi, misalnya `https://project-jiler.vercel.app`.
+2. Isi `APP_BASE_URL` dengan domain produksi, misalnya `https://zafscript.vercel.app`.
 3. Deploy, lalu buka `https://domain-anda.com/sitemap.xml` dan `https://domain-anda.com/robots.txt`.
 4. Daftarkan domain di Google Search Console, pilih verifikasi HTML tag, lalu isi tokennya di `GOOGLE_SITE_VERIFICATION` pada environment Vercel.
 5. Deploy ulang, kembali ke Search Console, dan kirim `/sitemap.xml`.
@@ -670,8 +670,8 @@ Di Vercel, `php spark` tidak bisa dijalankan dari dashboard. Gunakan endpoint `/
 - Ekspor CSV lolos uji unit: BOM UTF-8, header kolom, perhitungan diskon, dan netralisasi formula `=SUM(...)` serta nomor `+62`.
 - `php vendor\bin\phpunit --no-coverage` lulus 25 test dengan 72 assertion.
 - Konfigurasi produksi diuji lewat probe sementara: `DATABASE_URL` Neon terbaca sebagai PostgreSQL, password ter-decode, `sslmode=require` dipakai, `APP_BASE_URL` dinormalisasi, sesi memilih `PostgreHandler`, dan `WRITABLE_PATH` mengarah ke folder tulis alternatif.
-- Deploy produksi Vercel + Neon berhasil. `https://project-jiler.vercel.app` merespons `200` dengan `Content-Type: text/html; charset=UTF-8`.
-- Beranda produksi menampilkan tiga produk dari Neon dan nama usaha ZafScript, dengan kredit "Nexus Diji".
+- Deploy produksi Vercel + Supabase berhasil. `https://zafscript.vercel.app` merespons `200` dengan `Content-Type: text/html; charset=UTF-8`.
+- Beranda produksi menampilkan dua produk aktif dari Supabase dan nama usaha ZafScript, dengan kredit "Nexus Diji".
 - Login admin produksi berhasil dan dashboard dapat dibuka, sehingga sesi PostgreSQL dan tabel `ci_sessions` bekerja.
 - Endpoint cron produksi membalas `403` tanpa token dan `200` dengan token yang benar.
 - `public/index.php` dieksekusi sebagai PHP; `/.env`, `app/Config/Database.php`, dan `composer.json` tidak dapat diakses publik.
