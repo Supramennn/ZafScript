@@ -199,8 +199,8 @@ $faqs = $faqs ?? [];
 <section class="cta-band">
     <div class="wrap cta-band-inner">
         <div>
-            <h2>Siap memulai otomatisasi usaha?</h2>
-            <p>Pilih template, bayar, lalu ikuti panduan deploy. Akses dikirim ke email setelah pembayaran terverifikasi.</p>
+            <h2>Siap menata aktivitas Anda lebih teratur?</h2>
+            <p>Pilih aplikasi yang sesuai dengan kebutuhan, selesaikan pembayaran sekali saja, lalu pasang di Google Drive Anda melalui panduan yang praktis.</p>
         </div>
         <a class="btn btn-gold" href="<?= site_url('produk') ?>">Buka katalog</a>
     </div>

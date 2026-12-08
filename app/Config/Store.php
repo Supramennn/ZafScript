@@ -7,17 +7,17 @@ use CodeIgniter\Config\BaseConfig;
 class Store extends BaseConfig
 {
     public string $name       = 'ZafScript';
-    public string $tagline    = 'Template Apps Script siap pakai untuk usaha kecil';
-    public string $email      = 'halo@namausaha.test';
+    public string $tagline    = 'Aplikasi web siap pakai berbasis Google Sheets & Apps Script untuk aktivitas harian hingga pekerjaan Anda';
+    public string $email      = 'zafscript@gmail.com';
     public string $whatsapp   = '';
-    public string $address    = 'Alamat usaha belum diatur';
+    public string $address    = 'Alamanda Regency, Tambun utara, Bekasi, Jawa Barat, Indonesia';
     public string $invoicePrefix = 'INV';
     public string $producer   = 'Nexus Diji';
 
     public string $adminName         = 'Admin';
-    public string $adminEmail        = 'admin@nexusdiji.test';
+    public string $adminEmail        = 'zafscript@gmail.com';
     public string $adminPasswordHash = '';
-    public string $adminNotifyEmail  = 'admin@nexusdiji.test';
+    public string $adminNotifyEmail  = 'zafscript@gmail.com';
 
     public function __construct()
     {
@@ -34,6 +34,6 @@ class Store extends BaseConfig
         $this->adminName         = (string) env('APP_ADMIN_NAME', $this->adminName);
         $this->adminEmail        = (string) env('APP_ADMIN_EMAIL', $this->adminEmail);
         $this->adminPasswordHash = (string) env('APP_ADMIN_PASSWORD_HASH', $this->adminPasswordHash);
-        $this->adminNotifyEmail  = (string) env('ADMIN_NOTIFY_EMAIL', $this->adminEmail);
+        $this->adminNotifyEmail  = (string) env('ADMIN_NOTIFY_EMAIL', $this->adminNotifyEmail);
     }
 }
