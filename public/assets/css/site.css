@@ -2450,6 +2450,10 @@ textarea {
         padding-left: 16px;
     }
 
+    .fact:nth-child(3) {
+        padding-left: 0;
+    }
+
     .fact dd {
         font-size: 18px;
     }
