@@ -42,6 +42,21 @@ final class ActivityLogModelTest extends CIUnitTestCase
         $this->assertSame(['percobaan' => 2], json_decode((string) $row['metadata'], true));
     }
 
+    public function testRecordDoesNotSilentlyIgnoreFailedInsert(): void
+    {
+        $model = new class extends ActivityLogModel {
+            public function insert($row = null, bool $returnID = true)
+            {
+                return false;
+            }
+        };
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Activity log insert returned false.');
+
+        $model->record(['peristiwa' => 'login_sukses']);
+    }
+
     public function testFiltersSummaryAndPrune(): void
     {
         $now = date('Y-m-d H:i:s');

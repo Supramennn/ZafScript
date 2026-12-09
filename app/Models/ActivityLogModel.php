@@ -33,7 +33,7 @@ class ActivityLogModel extends Model
      */
     public function record(array $data): void
     {
-        $this->insert([
+        $result = $this->insert([
             'kategori'   => $this->enumValue((string) ($data['kategori'] ?? 'sistem'), self::KATEGORI, 'sistem'),
             'tingkat'    => $this->enumValue((string) ($data['tingkat'] ?? 'info'), self::TINGKAT, 'info'),
             'peristiwa'  => $this->cut((string) ($data['peristiwa'] ?? 'lainnya'), 60),
@@ -47,6 +47,10 @@ class ActivityLogModel extends Model
             'metadata'   => $this->metadata($data['metadata'] ?? null),
             'created_at' => (string) ($data['created_at'] ?? date('Y-m-d H:i:s')),
         ]);
+
+        if ($result === false) {
+            throw new \RuntimeException('Activity log insert returned false.');
+        }
     }
 
     public function applyFilters(
