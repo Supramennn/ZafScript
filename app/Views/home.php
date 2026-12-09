@@ -48,7 +48,7 @@ $faqs = $faqs ?? [];
         <dl class="fact-grid">
             <div class="fact">
                 <dt>Pembayaran</dt>
-                <dd>VA Permata, GoPay, QRIS</dd>
+                <dd>Virtual Account, GoPay, QRIS</dd>
             </div>
             <div class="fact">
                 <dt>Pengiriman akses</dt>
@@ -143,7 +143,7 @@ $faqs = $faqs ?? [];
             <div class="step">
                 <div class="step-number" aria-hidden="true"></div>
                 <h3>Bayar sesuai metode</h3>
-                <p>Pilih VA Permata, GoPay, atau QRIS. Pembayaran diproses oleh gateway.</p>
+                <p>Pilih Virtual Account, GoPay, atau QRIS. Pembayaran diproses oleh Midtrans.</p>
             </div>
             <div class="step">
                 <div class="step-number" aria-hidden="true"></div>

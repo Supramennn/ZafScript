@@ -10,7 +10,7 @@ class Store extends BaseConfig
     public string $tagline    = 'Aplikasi web siap pakai berbasis Google Sheets & Apps Script untuk aktivitas harian hingga pekerjaan Anda';
     public string $email      = 'zafscript@gmail.com';
     public string $whatsapp   = '';
-    public string $address    = 'Alamanda Regency, Tambun utara, Bekasi, Jawa Barat, Indonesia';
+    public string $address    = 'Bekasi, Jawa Barat, Indonesia';
     public string $invoicePrefix = 'INV';
     public string $producer   = 'Nexus Diji';
 
