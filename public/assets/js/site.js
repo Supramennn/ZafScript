@@ -275,11 +275,28 @@
             attempts++;
             fetch(url, { headers: { Accept: "application/json" } })
                 .then(function (response) {
-                    return response.ok ? response.json() : null;
+                    return response.json()
+                        .then(function (data) {
+                            return { ok: response.ok, data: data };
+                        })
+                        .catch(function () {
+                            return { ok: false, data: null };
+                        });
                 })
-                .then(function (data) {
-                    if (!data || !data.ok) {
-                        stop();
+                .then(function (result) {
+                    var data = result.data;
+
+                    if (!result.ok || !data || !data.ok) {
+                        if (note) {
+                            note.textContent = data && data.message
+                                ? data.message
+                                : "Status belum bisa diperiksa. Sistem akan mencoba lagi otomatis.";
+                        }
+
+                        if (attempts >= 60) {
+                            stop();
+                        }
+
                         return;
                     }
 
@@ -297,7 +314,11 @@
                     }
                 })
                 .catch(function () {
-                    if (attempts >= 5) {
+                    if (note) {
+                        note.textContent = "Koneksi status terganggu. Sistem akan mencoba lagi otomatis.";
+                    }
+
+                    if (attempts >= 60) {
                         stop();
                     }
                 });
@@ -313,8 +334,8 @@
             }
         }
 
-        timer = window.setInterval(tick, 5000);
-        window.setTimeout(tick, 5000);
+        timer = window.setInterval(tick, 15000);
+        tick();
     }
 
     function setupCountdown() {

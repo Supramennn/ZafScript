@@ -155,6 +155,7 @@ class OrderFulfillment
         return match ($source) {
             'sandbox'      => 'simulasi sandbox',
             'rekonsiliasi' => 'rekonsiliasi',
+            'status_poll'  => 'pemeriksaan status Midtrans',
             'admin'        => 'admin',
             default        => 'webhook',
         };

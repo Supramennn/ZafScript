@@ -33,6 +33,7 @@ Proyek ini dikembangkan oleh **Nexus Diji**. Nama usaha default adalah **ZafScri
 - Validasi nominal webhook terhadap nominal pesanan.
 - Idempotensi: webhook berulang tidak mengirim email kedua.
 - Pencatatan setiap event pesanan dan payload webhook.
+- Halaman hasil pembayaran mengecek status Midtrans langsung setiap 15 detik selama maksimal 15 menit, sebagai cadangan jika webhook terlambat.
 
 ### Email
 
@@ -599,7 +600,7 @@ X-Cron-Secret: <CRON_SECRET>
 
 Vercel otomatis mengirim header `Authorization: Bearer <CRON_SECRET>` pada cron bila variabel `CRON_SECRET` diisi.
 
-Tanpa scheduler, email gagal tetap bisa dikirim ulang manual dari dashboard **Pesanan → Kirim ulang email gagal**. Expire tetap berjalan saat halaman pembayaran atau status pesanan dibuka, tetapi rekonsiliasi pembayaran tidak berjalan tanpa scheduler atau pemicu manual ke `/cron/reconcile-payments`.
+Tanpa scheduler, email gagal tetap bisa dikirim ulang manual dari dashboard **Pesanan → Kirim ulang email gagal**. Expire tetap berjalan saat halaman pembayaran atau status pesanan dibuka. Rekonsiliasi massal tetap memerlukan scheduler atau pemicu manual ke `/cron/reconcile-payments`, sedangkan halaman hasil pembayaran memeriksa transaksi terkait langsung ke Midtrans selama halaman terbuka.
 
 ### 7. Build container secara lokal (opsional)
 

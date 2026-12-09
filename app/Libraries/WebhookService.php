@@ -105,12 +105,14 @@ class WebhookService
         $status = (string) $payload['transaction_status'];
         $fraud  = (string) ($payload['fraud_status'] ?? '');
 
-        model(OrderEventModel::class)->log(
-            $order['order_id'],
-            'webhook',
-            'Notifikasi gateway diterima: ' . $status . '.',
-            $payload
-        );
+        if ($source !== 'status_poll') {
+            model(OrderEventModel::class)->log(
+                $order['order_id'],
+                'webhook',
+                'Notifikasi gateway diterima: ' . $status . '.',
+                $payload
+            );
+        }
 
         $fulfillment = new OrderFulfillment();
 

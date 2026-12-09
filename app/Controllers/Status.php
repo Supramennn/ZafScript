@@ -2,7 +2,9 @@
 
 namespace App\Controllers;
 
+use App\Libraries\PaymentReconciler;
 use App\Models\OrderModel;
+use Throwable;
 
 class Status extends BaseController
 {
@@ -85,6 +87,35 @@ class Status extends BaseController
         $this->response
             ->setHeader('Cache-Control', 'private, no-store, max-age=0')
             ->setHeader('Pragma', 'no-cache');
+
+        if (
+            in_array($order['status'], ['pending', 'expired'], true)
+            && $order['payment_reference'] !== null
+            && config('Payment')->usesMidtrans()
+        ) {
+            try {
+                $result = (new PaymentReconciler())->reconcileOrder($order, 'status_poll');
+            } catch (Throwable $e) {
+                log_message('error', 'Pemeriksaan status Midtrans untuk {order} gagal: {message}', [
+                    'order'   => $order['order_id'],
+                    'message' => $e->getMessage(),
+                ]);
+
+                return $this->response->setStatusCode(503)->setJSON([
+                    'ok'      => false,
+                    'message' => 'Status Midtrans belum bisa diperiksa. Sistem akan mencoba lagi otomatis.',
+                ]);
+            }
+
+            if (! $result['ok']) {
+                return $this->response->setStatusCode(502)->setJSON([
+                    'ok'      => false,
+                    'message' => 'Status pembayaran belum dapat diverifikasi. Sistem akan mencoba lagi otomatis.',
+                ]);
+            }
+
+            $order = model(OrderModel::class)->findByOrderId($orderId) ?? $order;
+        }
 
         return $this->response->setJSON([
             'ok'           => true,

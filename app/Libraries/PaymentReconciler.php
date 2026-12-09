@@ -28,7 +28,6 @@ class PaymentReconciler
         }
 
         $orders   = model(OrderModel::class)->reconcilableOrders($limit);
-        $service  = new PaymentService();
         $deadline = microtime(true) + 25;
         $checked  = 0;
         $updated  = 0;
@@ -45,7 +44,7 @@ class PaymentReconciler
             $checked++;
 
             try {
-                $payload = $service->fetchMidtransStatus($order);
+                $result = $this->reconcileOrder($order);
             } catch (Throwable $e) {
                 $errors++;
                 log_message('error', 'Rekonsiliasi {order} gagal: {message}', [
@@ -56,18 +55,11 @@ class PaymentReconciler
                 continue;
             }
 
-            if ($payload === null) {
+            if ($result['not_found']) {
                 $notFound++;
 
                 continue;
             }
-
-            $payload['signature_key'] = $service->midtransSignature($payload);
-            $result                   = (new WebhookService())->handle(
-                $payload,
-                $payload['signature_key'],
-                'rekonsiliasi'
-            );
 
             if ($result['ok'] && $result['changed']) {
                 $updated++;
@@ -87,6 +79,36 @@ class PaymentReconciler
             'not_found' => $notFound,
             'errors'    => $errors,
             'timed_out' => $timedOut,
+        ];
+    }
+
+    /**
+     * @return array{ok: bool, not_found: bool, changed: bool}
+     */
+    public function reconcileOrder(array $order, string $source = 'rekonsiliasi'): array
+    {
+        if (! config('Payment')->usesMidtrans()) {
+            return ['ok' => true, 'not_found' => false, 'changed' => false];
+        }
+
+        $service = new PaymentService();
+        $payload = $service->fetchMidtransStatus($order);
+
+        if ($payload === null) {
+            return ['ok' => true, 'not_found' => true, 'changed' => false];
+        }
+
+        $payload['signature_key'] = $service->midtransSignature($payload);
+        $result                   = (new WebhookService())->handle(
+            $payload,
+            $payload['signature_key'],
+            $source
+        );
+
+        return [
+            'ok'        => $result['ok'],
+            'not_found' => false,
+            'changed'   => $result['changed'],
         ];
     }
 }
