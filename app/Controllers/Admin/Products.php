@@ -45,7 +45,18 @@ class Products extends BaseController
         $data       = $this->payload();
         $data['slug'] = $this->uniqueSlug($data['slug'] !== '' ? $data['slug'] : $data['nama']);
 
-        model(ProductModel::class)->insert($data);
+        $model = model(ProductModel::class);
+        $model->insert($data);
+        $id = (int) $model->getInsertID();
+
+        $this->logActivity('admin', 'info', 'produk_dibuat', 'Produk "' . $data['nama'] . '" ditambahkan.', [
+            'referensi' => (string) $id,
+            'metadata'  => [
+                'harga'       => (int) $data['harga'],
+                'harga_promo' => $data['harga_promo'],
+                'aktif'       => (int) $data['aktif'],
+            ],
+        ]);
 
         return redirect()->to('admin/produk')->with('success', 'Produk baru sudah ditambahkan.');
     }
@@ -90,7 +101,14 @@ class Products extends BaseController
         $data         = $this->payload();
         $data['slug'] = $this->uniqueSlug($data['slug'] !== '' ? $data['slug'] : $data['nama'], $id);
 
+        $changes = $this->productChanges($product, $data);
+
         $model->update($id, $data);
+
+        $this->logActivity('admin', 'info', 'produk_diubah', 'Produk "' . $data['nama'] . '" diubah.', [
+            'referensi' => (string) $id,
+            'metadata'  => ['perubahan' => $changes],
+        ]);
 
         return redirect()->to('admin/produk')->with('success', 'Perubahan produk sudah disimpan.');
     }
@@ -104,7 +122,14 @@ class Products extends BaseController
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Produk tidak ditemukan.');
         }
 
-        $model->update($id, ['aktif' => (int) $product['aktif'] === 1 ? 0 : 1]);
+        $newStatus = (int) $product['aktif'] === 1 ? 0 : 1;
+
+        $model->update($id, ['aktif' => $newStatus]);
+
+        $this->logActivity('admin', 'info', 'produk_status_diubah', 'Status tampil produk "' . $product['nama'] . '" diubah menjadi ' . ($newStatus === 1 ? 'aktif' : 'nonaktif') . '.', [
+            'referensi' => (string) $id,
+            'metadata'  => ['aktif' => $newStatus],
+        ]);
 
         return redirect()->to('admin/produk')->with('success', 'Status tampil produk sudah diubah.');
     }
@@ -130,6 +155,11 @@ class Products extends BaseController
         }
 
         $model->delete($id);
+
+        $this->logActivity('admin', 'peringatan', 'produk_dihapus', 'Produk "' . $product['nama'] . '" dihapus permanen.', [
+            'referensi' => (string) $id,
+            'metadata'  => ['nama' => $product['nama'], 'harga' => (int) $product['harga']],
+        ]);
 
         return redirect()->to('admin/produk')->with('success', 'Produk "' . $product['nama'] . '" sudah dihapus.');
     }
@@ -248,6 +278,28 @@ class Products extends BaseController
         }
 
         return $errors;
+    }
+
+    /**
+     * @param array<string, mixed> $before
+     * @param array<string, mixed> $after
+     *
+     * @return array<string, array{dari: mixed, ke: mixed}>
+     */
+    private function productChanges(array $before, array $after): array
+    {
+        $changes = [];
+
+        foreach (['nama', 'harga', 'harga_promo', 'promo_mulai', 'promo_berakhir', 'aktif'] as $field) {
+            $old = $before[$field] ?? null;
+            $new = $after[$field] ?? null;
+
+            if ((string) $old !== (string) $new) {
+                $changes[$field] = ['dari' => $old, 'ke' => $new];
+            }
+        }
+
+        return $changes;
     }
 
     private function parseDateTime(mixed $value): ?string

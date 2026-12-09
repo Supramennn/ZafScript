@@ -311,3 +311,100 @@ if (! function_exists('payment_reference_label')) {
         };
     }
 }
+
+if (! function_exists('activity_kategori_label')) {
+    function activity_kategori_label(string $kategori): string
+    {
+        return match ($kategori) {
+            'keamanan' => 'Keamanan',
+            'admin'    => 'Admin',
+            'pesanan'  => 'Pesanan',
+            'sistem'   => 'Sistem',
+            default    => ucfirst($kategori),
+        };
+    }
+}
+
+if (! function_exists('activity_kategori_tone')) {
+    function activity_kategori_tone(string $kategori): string
+    {
+        return match ($kategori) {
+            'keamanan' => 'warn',
+            'pesanan'  => 'ok',
+            default    => 'muted',
+        };
+    }
+}
+
+if (! function_exists('activity_tingkat_label')) {
+    function activity_tingkat_label(string $tingkat): string
+    {
+        return match ($tingkat) {
+            'peringatan' => 'Peringatan',
+            'bahaya'     => 'Bahaya',
+            default      => 'Info',
+        };
+    }
+}
+
+if (! function_exists('activity_tingkat_tone')) {
+    function activity_tingkat_tone(string $tingkat): string
+    {
+        return match ($tingkat) {
+            'peringatan' => 'warn',
+            'bahaya'     => 'danger',
+            default      => 'muted',
+        };
+    }
+}
+
+if (! function_exists('activity_peristiwa_label')) {
+    function activity_peristiwa_label(string $peristiwa): string
+    {
+        return match ($peristiwa) {
+            'login_sukses'                     => 'Login berhasil',
+            'login_gagal'                      => 'Login gagal',
+            'login_dikunci'                    => 'Akun dikunci',
+            'login_terkunci'                   => 'Login saat terkunci',
+            'logout'                           => 'Logout',
+            'akses_admin_ditolak'              => 'Akses admin ditolak',
+            'rate_limit'                       => 'Batas percobaan',
+            'webhook_invalid'                  => 'Webhook tidak valid',
+            'webhook_order_tidak_ditemukan'    => 'Webhook pesanan tidak dikenal',
+            'webhook_signature_invalid'        => 'Signature webhook salah',
+            'webhook_nominal_tidak_cocok'      => 'Nominal webhook salah',
+            'cron_ditolak'                     => 'Token cron ditolak',
+            'cron_secret_kosong'               => 'CRON_SECRET kosong',
+            'cron_retry_email'                 => 'Cron retry email',
+            'cron_rekonsiliasi'                => 'Cron rekonsiliasi',
+            'cron_expire'                      => 'Cron kedaluwarsa',
+            'checkout_bot'                     => 'Checkout bot',
+            'checkout_gagal'                   => 'Checkout gagal',
+            'pembayaran_token_invalid'         => 'Token pembayaran salah',
+            'pembayaran_metode_invalid'        => 'Metode pembayaran salah',
+            'pembayaran_gagal_dibuat'          => 'Transaksi gagal dibuat',
+            'pembayaran_simulasi'              => 'Simulasi pembayaran',
+            'pembayaran_diterima'              => 'Pembayaran diterima',
+            'pesanan_ditandai_lunas'           => 'Ditandai lunas manual',
+            'pembayaran_gagal'                 => 'Pembayaran gagal',
+            'pesanan_kedaluwarsa'              => 'Pesanan kedaluwarsa',
+            'status_gagal'                     => 'Cek status gagal',
+            'invoice_token_invalid'            => 'Token invoice salah',
+            'pesanan_dibuat'                   => 'Pesanan dibuat',
+            'pesanan_ekspor'                   => 'Ekspor pesanan',
+            'pesanan_uji'                      => 'Pesanan uji',
+            'email_akses_dikirim_ulang'        => 'Email akses dikirim ulang',
+            'email_akses_gagal_dikirim_ulang'  => 'Email akses gagal dikirim',
+            'email_gagal_dikirim_ulang'        => 'Kirim ulang email gagal',
+            'email_pratinjau'                  => 'Pratinjau email',
+            'email_uji'                        => 'Email uji',
+            'email_uji_gagal'                  => 'Email uji gagal',
+            'produk_dibuat'                    => 'Produk dibuat',
+            'produk_diubah'                    => 'Produk diubah',
+            'produk_status_diubah'             => 'Status produk diubah',
+            'produk_dihapus'                   => 'Produk dihapus',
+            'log_dibersihkan'                  => 'Log dibersihkan',
+            default                            => ucwords(str_replace('_', ' ', $peristiwa)),
+        };
+    }
+}

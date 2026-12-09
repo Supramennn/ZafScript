@@ -35,6 +35,12 @@ class Checkout extends BaseController
         }
 
         if (trim((string) $this->request->getPost('website')) !== '') {
+            $this->logActivity('keamanan', 'peringatan', 'checkout_bot', 'Form checkout diisi oleh bot atau pengisi otomatis.', [
+                'aktor'     => 'Pengunjung',
+                'referensi' => $product['slug'],
+                'metadata'  => ['produk' => $product['nama']],
+            ]);
+
             return redirect()->back()->with('error', 'Form tidak bisa diproses. Silakan coba lagi.');
         }
 
@@ -81,8 +87,23 @@ class Checkout extends BaseController
         } catch (Throwable $e) {
             log_message('error', 'Checkout gagal: {message}', ['message' => $e->getMessage()]);
 
+            $this->logActivity('sistem', 'bahaya', 'checkout_gagal', 'Pesanan gagal dibuat dari checkout.', [
+                'aktor'     => 'Pengunjung',
+                'referensi' => $product['slug'],
+                'metadata'  => ['produk' => $product['nama'], 'error' => $e::class],
+            ]);
+
             return redirect()->back()->withInput()->with('error', 'Pesanan gagal dibuat. Silakan coba lagi.');
         }
+
+        $this->logActivity('pesanan', 'info', 'pesanan_dibuat', 'Pesanan ' . $order['order_id'] . ' dibuat dari checkout.', [
+            'aktor'     => $order['email'],
+            'referensi' => $order['order_id'],
+            'metadata'  => [
+                'produk'  => $product['nama'],
+                'nominal' => (int) $order['nominal'],
+            ],
+        ]);
 
         return redirect()->to('pembayaran/' . $order['order_id'] . '/' . $order['access_token'])
             ->with('success', 'Pesanan dibuat. Pilih metode pembayaran untuk melanjutkan.');

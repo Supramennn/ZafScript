@@ -29,6 +29,16 @@ $hasAction = $failedEmails !== [] || $stalePending !== [];
     </div>
 <?php endif; ?>
 
+<?php if (! $activityReady): ?>
+    <div class="alert-box" role="status">
+        <div>
+            <strong>Log aktivitas belum aktif.</strong>
+            Jalankan <code>php spark migrate</code> agar percobaan login, akses admin, webhook, dan aktivitas sistem tercatat.
+            <a href="<?= site_url('admin/log-aktivitas') ?>">Buka halaman log</a>.
+        </div>
+    </div>
+<?php endif; ?>
+
 <div class="stat-strip">
     <div class="stat-cell">
         <span class="stat-label">Pendapatan hari ini</span>
@@ -199,3 +209,36 @@ $hasAction = $failedEmails !== [] || $stalePending !== [];
         <?php endif; ?>
     </div>
 </section>
+
+<?php if ($activityReady): ?>
+    <section class="panel" style="margin-top: 22px;">
+        <div class="panel-head">
+            <div>
+                <h2>Keamanan terbaru</h2>
+                <p><?= (int) $securityToday['keamanan'] ?> kejadian keamanan hari ini. Lima aktivitas terakhir ditampilkan.</p>
+            </div>
+            <a href="<?= site_url('admin/log-aktivitas?kategori=keamanan') ?>">Buka log aktivitas</a>
+        </div>
+        <div class="panel-body">
+            <?php if ($recentSecurity === []): ?>
+                <div class="empty-state">
+                    <h3>Belum ada kejadian keamanan.</h3>
+                    <p>Percobaan login gagal, akses admin tanpa sesi, rate limit, dan webhook yang ditolak akan tampil di sini.</p>
+                </div>
+            <?php else: ?>
+                <ul class="action-list">
+                    <?php foreach ($recentSecurity as $log): ?>
+                        <li class="action-item">
+                            <div class="action-item-main">
+                                <strong><?= esc(activity_peristiwa_label($log['peristiwa'])) ?> · <?= tanggal_id($log['created_at']) ?></strong>
+                                <span><?= esc($log['pesan']) ?></span>
+                                <span><?= esc($log['aktor'] !== null && $log['aktor'] !== '' ? $log['aktor'] : 'Pengunjung') ?> · <?= esc($log['ip_address'] !== null && $log['ip_address'] !== '' ? $log['ip_address'] : 'IP tidak tercatat') ?></span>
+                            </div>
+                            <span class="chip chip-<?= activity_tingkat_tone($log['tingkat']) ?>"><?= esc(activity_tingkat_label($log['tingkat'])) ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </div>
+    </section>
+<?php endif; ?>

@@ -12,6 +12,10 @@ class Webhook extends BaseController
         $payload = json_decode($raw, true);
 
         if (! is_array($payload)) {
+            $this->logActivity('keamanan', 'peringatan', 'webhook_invalid', 'Body webhook bukan JSON yang valid.', [
+                'aktor' => 'Webhook',
+            ]);
+
             return $this->response->setStatusCode(400)->setJSON([
                 'ok'      => false,
                 'message' => 'Body harus berupa JSON yang valid.',

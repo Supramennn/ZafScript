@@ -579,6 +579,41 @@
     white-space: nowrap;
 }
 
+.log-table {
+    min-width: 980px;
+}
+
+.log-path {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.log-detail {
+    margin-top: 6px;
+}
+
+.log-detail summary {
+    cursor: pointer;
+    color: var(--gold-deep);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.log-detail pre {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--paper-3);
+    color: var(--ink-2);
+    font-size: 11px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .table-actions {
     display: flex;
     flex-wrap: wrap;

@@ -11,6 +11,11 @@ class Invoice extends BaseController
         $order = model(OrderModel::class)->findByToken($orderId, $token);
 
         if ($order === null) {
+            $this->logActivity('keamanan', 'peringatan', 'invoice_token_invalid', 'Token akses invoice tidak cocok untuk pesanan yang diminta.', [
+                'aktor'     => 'Pengunjung',
+                'referensi' => $orderId,
+            ]);
+
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Invoice tidak ditemukan.');
         }
 

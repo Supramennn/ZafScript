@@ -50,6 +50,17 @@ class Orders extends BaseController
             ->limit(5000)
             ->findAll();
 
+        $this->logActivity('admin', 'info', 'pesanan_ekspor', 'Ekspor CSV pesanan dijalankan.', [
+            'metadata' => [
+                'baris'  => count($orders),
+                'filter' => [
+                    'q'            => $q,
+                    'status'       => $status,
+                    'email_status' => $emailStatus,
+                ],
+            ],
+        ]);
+
         $filename = 'pesanan-' . date('Ymd-His') . '.csv';
 
         return $this->response
@@ -80,8 +91,18 @@ class Orders extends BaseController
         $result = (new OrderFulfillment())->resendAccessEmail($order);
 
         if (! $result['ok']) {
+            $this->logActivity('admin', 'peringatan', 'email_akses_gagal_dikirim_ulang', 'Email akses pesanan ' . $orderId . ' gagal dikirim ulang.', [
+                'referensi' => $orderId,
+                'metadata'  => ['email' => $order['email'], 'error' => $result['error'] ?? null],
+            ]);
+
             return redirect()->back()->with('error', 'Email gagal dikirim: ' . ($result['error'] ?? 'kesalahan tidak diketahui'));
         }
+
+        $this->logActivity('admin', 'info', 'email_akses_dikirim_ulang', 'Email akses pesanan ' . $orderId . ' dikirim ulang.', [
+            'referensi' => $orderId,
+            'metadata'  => ['email' => $order['email']],
+        ]);
 
         return redirect()->back()->with('success', 'Email akses sudah dikirim ulang ke ' . $order['email'] . '.');
     }
@@ -101,6 +122,10 @@ class Orders extends BaseController
                 $failed++;
             }
         }
+
+        $this->logActivity('admin', $failed === 0 ? 'info' : 'peringatan', 'email_gagal_dikirim_ulang', 'Kirim ulang email gagal diproses dari dashboard.', [
+            'metadata' => ['berhasil' => $ok, 'gagal' => $failed],
+        ]);
 
         return redirect()->to('admin/pesanan?email_status=gagal')
             ->with($failed === 0 ? 'success' : 'error', $ok . ' email berhasil dikirim, ' . $failed . ' masih gagal.');
@@ -139,6 +164,10 @@ class Orders extends BaseController
         }
 
         $html = (new OrderMailer())->renderAccessEmail($order);
+
+        $this->logActivity('admin', 'info', 'email_pratinjau', 'Pratinjau email akses pesanan ' . $orderId . ' dibuka.', [
+            'referensi' => $orderId,
+        ]);
 
         $banner = '<div style="position:sticky;top:0;z-index:10;background:#201c16;color:#f7f2e8;'
             . 'font:14px/1.5 Arial,sans-serif;padding:12px 18px;">Pratinjau email untuk '

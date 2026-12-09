@@ -62,6 +62,9 @@ $routes->group('admin', ['filter' => 'adminauth'], static function (RouteCollect
     $routes->post('produk/(:num)/toggle', 'Admin\Products::toggle/$1');
     $routes->post('produk/(:num)/hapus', 'Admin\Products::delete/$1');
 
+    $routes->get('log-aktivitas', 'Admin\ActivityLogs::index');
+    $routes->post('log-aktivitas/bersihkan', 'Admin\ActivityLogs::prune');
+
     $routes->get('pengaturan', 'Admin\Settings::index');
     $routes->post('pengaturan/uji-email', 'Admin\Settings::testEmail');
 });

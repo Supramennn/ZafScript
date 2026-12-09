@@ -51,6 +51,7 @@ Proyek ini dikembangkan oleh **Nexus Diji**. Nama usaha default adalah **ZafScri
 - Kirim ulang email dan tandai dibayar manual.
 - CRUD produk, pengaturan harga, harga promo, jadwal promo, link akses, dan status tampil. Produk yang belum punya pesanan bisa dihapus permanen; produk yang sudah punya pesanan hanya bisa dinonaktifkan agar riwayat dan kirim ulang email tetap aman.
 - Halaman pengaturan integrasi dan kirim email uji.
+- Log aktivitas dengan pencarian, filter kategori, tingkat, dan rentang tanggal. Panel **Keamanan terbaru** di dashboard menampilkan lima kejadian terakhir.
 
 ### Promo dan diskon
 
@@ -308,6 +309,28 @@ Tombol **Ekspor CSV** di halaman **Admin → Pesanan** mengunduh pesanan sesuai 
 
 Ekspor tidak memuat `access_token` atau isi payload webhook.
 
+### Log aktivitas
+
+Kejadian penting dicatat ke tabel `activity_logs` lewat `App\Libraries\ActivityLogger`, lalu ditampilkan di **Admin → Log Aktivitas**. Tabel dibuat oleh migrasi `CreateActivityLogs`; jika migrasi belum dijalankan, halaman log menampilkan peringatan dan pencatatan dilewati tanpa menghentikan aplikasi.
+
+| Kategori | Contoh kejadian |
+| --- | --- |
+| `keamanan` | Login berhasil/gagal, akun terkunci, akses admin tanpa sesi, rate limit `429`, signature atau nominal webhook salah, token cron salah, token pembayaran/invoice tidak cocok |
+| `admin` | Produk dibuat/diubah/dihapus, ekspor CSV, kirim ulang email, tandai lunas manual, email uji, pesanan uji |
+| `pesanan` | Checkout dibuat, pembayaran diterima/gagal, simulasi sandbox, pesanan kedaluwarsa |
+| `sistem` | Cron retry/rekonsiliasi/expire, kegagalan checkout atau pembuatan transaksi, pembersihan log |
+
+Tingkat log: `info`, `peringatan`, dan `bahaya`. Halaman log mendukung pencarian (`q`), filter kategori, tingkat, tanggal dari/sampai, dan pagination. Metadata tambahan (misalnya nominal, bucket rate limit, atau field webhook yang hilang) bisa dibuka lewat elemen **Metadata**.
+
+Log lama dapat dibersihkan dari tombol **Bersihkan log lama** di halaman log atau lewat command:
+
+```bash
+php spark activity:prune
+php spark activity:prune 30
+```
+
+`ACTIVITY_LOG_RETENTION_DAYS` mengatur retensi dalam hari (default 90, minimum 7). Pencatatan log dibungkus `try/catch`, sehingga kegagalan database atau tabel yang belum ada tidak pernah membatalkan checkout, pembayaran, atau proses admin. Log tidak menyimpan payload webhook penuh atau kredensial; hanya ringkasan metadata yang diperlukan untuk penelusuran.
+
 ## Konfigurasi penting
 
 | Variabel | Keterangan |
@@ -351,6 +374,8 @@ Ekspor tidak memuat `access_token` atau isi payload webhook.
 | `APP_ADMIN_EMAIL` | Email login admin |
 | `APP_ADMIN_PASSWORD_HASH` | Hash `password_hash()` untuk admin |
 | `ADMIN_NOTIFY_EMAIL` | Tujuan notifikasi kegagalan email |
+| `ACTIVITY_LOG_RETENTION_DAYS` | Retensi log aktivitas dalam hari, default 90, minimum 7 |
+| `ACTIVITY_LOG_PER_PAGE` | Jumlah log per halaman, default 30, dibatasi 10–100 |
 
 Membuat hash kata sandi baru:
 
@@ -499,6 +524,7 @@ MAIL_SMTP_PASS = 'app-password-gmail'
 MAIL_SMTP_CRYPTO = tls
 
 CRON_SECRET = 'token-acak-panjang'
+ACTIVITY_LOG_RETENTION_DAYS = 90
 ```
 
 Catatan:
@@ -513,7 +539,7 @@ Catatan:
 1. Buka `/` dan `/produk`. Keduanya harus merespons halaman toko, bukan 404 atau halaman kosong.
 2. Buka `/health`. Database dan skema harus `ok`, dan `warnings` harus kosong setelah semua kredensial diisi.
 3. Periksa header respons `/` dengan `curl.exe -I`: `X-Frame-Options`, `X-Content-Type-Options`, dan `Referrer-Policy` harus ada.
-4. Buka `/admin/login`, masuk, lalu buka **Pesanan** dan **Produk**. Jika login berhasil dan sesi bertahan, konfigurasi database dan `ci_sessions` benar.
+4. Buka `/admin/login`, masuk, lalu buka **Pesanan**, **Produk**, dan **Log Aktivitas**. Jika login berhasil dan sesi bertahan, konfigurasi database dan `ci_sessions` benar.
 5. Daftarkan `https://domain-anda.com/webhook/midtrans` sebagai **Payment Notification URL** di Midtrans.
 6. Lakukan satu transaksi sandbox di Preview deployment, lalu satu transaksi nominal kecil di Production.
 7. Pastikan email berisi invoice dan link akses masuk, dan invoice menampilkan `LUNAS`.
@@ -599,6 +625,7 @@ Buka `http://localhost:8080`. Build container sudah diuji lewat Vercel Container
 8. Masuk ke `/admin`, buka **Pesanan**, lalu buka detail pesanan untuk melihat timeline dan log email.
 9. Gunakan **Kirim ulang email** untuk menguji pengiriman ulang.
 10. Buka **Pengaturan** lalu klik **Kirim email uji**.
+11. Buka **Log Aktivitas**, periksa kejadian login, pembayaran, dan perubahan produk. Filter kategori `keamanan` menampilkan percobaan masuk, akses admin tanpa sesi, dan penolakan webhook.
 
 Di dashboard, tombol **Buat pesanan uji** hanya muncul saat `CI_ENVIRONMENT` bukan `production`.
 
@@ -668,7 +695,9 @@ Di Vercel, `php spark` tidak bisa dijalankan dari dashboard. Gunakan endpoint `/
 - Security headers muncul pada halaman HTML, JSON `/health`, dan respons `429`.
 - `POST /status` yang dikirim 12 kali dalam satu menit membalas `200` pada 10 request pertama, lalu `429` dengan `Retry-After` dan halaman `errors/rate_limit.php`.
 - Ekspor CSV lolos uji unit: BOM UTF-8, header kolom, perhitungan diskon, dan netralisasi formula `=SUM(...)` serta nomor `+62`.
-- `php vendor\bin\phpunit --no-coverage` lulus 25 test dengan 72 assertion.
+- Log aktivitas mencatat login gagal, akses admin tanpa sesi, dan rate limit. Halaman log dapat difilter berdasarkan kategori dan menampilkan metadata, serta panel **Keamanan terbaru** muncul di dashboard.
+- Migrasi `activity_logs` berhasil pada SQLite dan PostgreSQL. Command `activity:prune` berjalan dan menghapus log sesuai batas retensi.
+- `php vendor\bin\phpunit --no-coverage --testsuite App` lulus 41 test dengan 135 assertion.
 - Konfigurasi produksi diuji lewat probe sementara: `DATABASE_URL` Neon terbaca sebagai PostgreSQL, password ter-decode, `sslmode=require` dipakai, `APP_BASE_URL` dinormalisasi, sesi memilih `PostgreHandler`, dan `WRITABLE_PATH` mengarah ke folder tulis alternatif.
 - Deploy produksi Vercel + Supabase berhasil. `https://zafscript.vercel.app` merespons `200` dengan `Content-Type: text/html; charset=UTF-8`.
 - Beranda produksi menampilkan dua produk aktif dari Supabase dan nama usaha ZafScript, dengan kredit "Nexus Diji".
@@ -695,6 +724,7 @@ Di Vercel, `php spark` tidak bisa dijalankan dari dashboard. Gunakan endpoint `/
 - Ganti email admin dan hash kata sandi admin.
 - Ganti semua link template, video, dan panduan yang masih memakai `example.com` dari menu **Produk**.
 - Isi `CRON_SECRET`, lalu jadwalkan `/cron/retry-email`, `/cron/reconcile-payments`, dan `/cron/expire-orders` setiap 15 menit.
+- Pastikan migrasi `activity_logs` sudah berjalan, atur `ACTIVITY_LOG_RETENTION_DAYS`, lalu bersihkan log lama secara berkala dari **Admin → Log Aktivitas** atau `php spark activity:prune`.
 - Pasang monitor uptime ke `https://domain-anda/health` dengan interval 5 menit dan notifikasi email.
 - Uji ekspor CSV setelah ada minimal satu pesanan asli.
 - Atur region Function Vercel sedekat mungkin dengan Neon. Proyek ini memakai `vercel.json` berisi `"regions": ["sin1"]` agar Function berjalan di Singapore, sama dengan Neon.

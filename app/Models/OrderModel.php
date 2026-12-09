@@ -86,6 +86,7 @@ class OrderModel extends Model
         $todayStart = date('Y-m-d 00:00:00');
         $todayEnd   = date('Y-m-d 23:59:59');
         $monthStart = date('Y-m-01 00:00:00');
+        $orders     = $this->db->prefixTable('orders');
 
         $row = $this->db->query(
             "SELECT
@@ -94,7 +95,7 @@ class OrderModel extends Model
                 COUNT(CASE WHEN status = ? AND paid_at >= ? THEN 1 END) AS paid_count_month,
                 COUNT(CASE WHEN status = ? THEN 1 END) AS pending_count,
                 COUNT(CASE WHEN status_email = ? THEN 1 END) AS failed_email_count
-             FROM orders",
+             FROM {$orders}",
             [
                 'paid', $todayStart, $todayEnd,
                 'paid', $monthStart,

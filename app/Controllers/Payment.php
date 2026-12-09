@@ -59,6 +59,12 @@ class Payment extends BaseController
         $method = (string) $this->request->getPost('metode');
 
         if (! in_array($method, PaymentService::METHODS, true)) {
+            $this->logActivity('keamanan', 'peringatan', 'pembayaran_metode_invalid', 'Metode pembayaran tidak dikenal dikirim untuk pesanan ' . $order['order_id'] . '.', [
+                'aktor'     => 'Pengunjung',
+                'referensi' => $order['order_id'],
+                'metadata'  => ['metode' => $method],
+            ]);
+
             return redirect()->back()->with('error', 'Pilih salah satu metode pembayaran yang tersedia.');
         }
 
@@ -66,6 +72,12 @@ class Payment extends BaseController
             $result = (new PaymentService())->createTransaction($order, $method);
         } catch (Throwable $e) {
             log_message('error', 'Pembayaran gagal dibuat: {message}', ['message' => $e->getMessage()]);
+
+            $this->logActivity('sistem', 'bahaya', 'pembayaran_gagal_dibuat', 'Transaksi pembayaran gagal dibuat untuk pesanan ' . $order['order_id'] . '.', [
+                'aktor'     => 'Pengunjung',
+                'referensi' => $order['order_id'],
+                'metadata'  => ['metode' => $method, 'error' => $e::class],
+            ]);
 
             return redirect()->back()->with('error', 'Transaksi pembayaran gagal dibuat: ' . $e->getMessage());
         }
@@ -104,6 +116,11 @@ class Payment extends BaseController
         if (! $result['ok']) {
             return redirect()->back()->with('error', 'Simulasi gagal: ' . $result['message']);
         }
+
+        $this->logActivity('pesanan', 'info', 'pembayaran_simulasi', 'Simulasi pembayaran sandbox dijalankan untuk pesanan ' . $order['order_id'] . '.', [
+            'aktor'     => 'Pengunjung',
+            'referensi' => $order['order_id'],
+        ]);
 
         return redirect()->to('sukses/' . $order['order_id'] . '/' . $token)
             ->with('success', 'Pembayaran sandbox diterima. Email akses diproses.');
@@ -148,6 +165,11 @@ class Payment extends BaseController
         $order = model(OrderModel::class)->findByToken($orderId, $token);
 
         if ($order === null) {
+            $this->logActivity('keamanan', 'peringatan', 'pembayaran_token_invalid', 'Token akses pembayaran tidak cocok untuk pesanan yang diminta.', [
+                'aktor'     => 'Pengunjung',
+                'referensi' => $orderId,
+            ]);
+
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Pesanan tidak ditemukan.');
         }
 

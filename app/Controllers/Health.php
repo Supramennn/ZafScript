@@ -24,7 +24,8 @@ class Health extends BaseController
 
         if ($healthy) {
             try {
-                db_connect()->query('SELECT 1 FROM orders LIMIT 1');
+                $db = db_connect();
+                $db->query('SELECT 1 FROM ' . $db->prefixTable('orders') . ' LIMIT 1');
                 $checks['schema'] = 'ok';
             } catch (Throwable $e) {
                 $healthy          = false;

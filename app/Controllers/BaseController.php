@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\ActivityLogger;
 use CodeIgniter\Controller;
 use CodeIgniter\HTTP\CLIRequest;
 use CodeIgniter\HTTP\IncomingRequest;
@@ -81,5 +82,21 @@ abstract class BaseController extends Controller
             'content' => view($view, $data),
             'store'   => $store,
         ]);
+    }
+
+    /**
+     * @param array{
+     *     aktor?: string|null,
+     *     referensi?: string|null,
+     *     metadata?: array<string, mixed>|string|null
+     * } $context
+     */
+    protected function logActivity(string $kategori, string $tingkat, string $peristiwa, string $pesan, array $context = []): void
+    {
+        if (! array_key_exists('aktor', $context)) {
+            $context['aktor'] = (string) session()->get('admin_email');
+        }
+
+        (new ActivityLogger())->log($kategori, $tingkat, $peristiwa, $pesan, $context);
     }
 }

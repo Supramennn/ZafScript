@@ -43,6 +43,10 @@ class Settings extends BaseController
             $sent = (new Mailer())->send($store->adminNotifyEmail, $subject, $html);
             model(EmailLogModel::class)->record(null, 'uji', $store->adminNotifyEmail, $subject, 'terkirim');
 
+            $this->logActivity('admin', 'info', 'email_uji', 'Email uji berhasil diproses.', [
+                'metadata' => ['driver' => $sent['driver'], 'penerima' => $store->adminNotifyEmail],
+            ]);
+
             $message = $sent['driver'] === 'file'
                 ? 'Email uji disimpan di ' . $sent['path'] . '. Mode file tidak mengirim email sungguhan.'
                 : 'Email uji berhasil dikirim ke ' . $store->adminNotifyEmail . '.';
@@ -50,6 +54,10 @@ class Settings extends BaseController
             return redirect()->to('admin/pengaturan')->with('success', $message);
         } catch (Throwable $e) {
             model(EmailLogModel::class)->record(null, 'uji', $store->adminNotifyEmail, $subject, 'gagal', $e->getMessage());
+
+            $this->logActivity('admin', 'peringatan', 'email_uji_gagal', 'Email uji gagal dikirim.', [
+                'metadata' => ['penerima' => $store->adminNotifyEmail, 'error' => $e->getMessage()],
+            ]);
 
             return redirect()->to('admin/pengaturan')->with('error', 'Email uji gagal: ' . $e->getMessage());
         }

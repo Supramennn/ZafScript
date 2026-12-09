@@ -12,8 +12,22 @@ class WebhookService
      */
     public function handle(array $payload, string $signature, string $source = 'webhook'): array
     {
+        $actor = $source === 'webhook' ? 'Webhook' : 'Sistem';
+
         foreach (['order_id', 'transaction_status', 'status_code', 'gross_amount'] as $field) {
             if (! isset($payload[$field]) || $payload[$field] === '') {
+                (new ActivityLogger())->log(
+                    'keamanan',
+                    'peringatan',
+                    'webhook_invalid',
+                    'Payload webhook tidak lengkap: ' . $field . '.',
+                    [
+                        'aktor'     => $actor,
+                        'referensi' => (string) ($payload['order_id'] ?? ''),
+                        'metadata'  => ['sumber' => $source, 'field' => $field],
+                    ]
+                );
+
                 return ['ok' => false, 'code' => 400, 'message' => 'Payload tidak lengkap: ' . $field . '.', 'changed' => false];
             }
         }
@@ -21,6 +35,18 @@ class WebhookService
         $order = model(OrderModel::class)->findByOrderId((string) $payload['order_id']);
 
         if ($order === null) {
+            (new ActivityLogger())->log(
+                'keamanan',
+                'peringatan',
+                'webhook_order_tidak_ditemukan',
+                'Webhook diterima untuk nomor pesanan yang tidak dikenal.',
+                [
+                    'aktor'     => $actor,
+                    'referensi' => (string) $payload['order_id'],
+                    'metadata'  => ['sumber' => $source],
+                ]
+            );
+
             return ['ok' => false, 'code' => 404, 'message' => 'Pesanan tidak ditemukan.', 'changed' => false];
         }
 
@@ -30,6 +56,18 @@ class WebhookService
                 'webhook_invalid',
                 'Signature webhook tidak valid. Notifikasi diabaikan.',
                 ['status' => $payload['transaction_status']]
+            );
+
+            (new ActivityLogger())->log(
+                'keamanan',
+                'bahaya',
+                'webhook_signature_invalid',
+                'Signature webhook tidak valid untuk pesanan ' . $order['order_id'] . '.',
+                [
+                    'aktor'     => $actor,
+                    'referensi' => $order['order_id'],
+                    'metadata'  => ['sumber' => $source, 'status' => (string) $payload['transaction_status']],
+                ]
             );
 
             return ['ok' => false, 'code' => 403, 'message' => 'Signature tidak valid.', 'changed' => false];
@@ -43,6 +81,22 @@ class WebhookService
                 'webhook_invalid',
                 'Nominal webhook tidak sesuai dengan nominal pesanan.',
                 $payload
+            );
+
+            (new ActivityLogger())->log(
+                'keamanan',
+                'bahaya',
+                'webhook_nominal_tidak_cocok',
+                'Nominal webhook tidak sesuai dengan nominal pesanan ' . $order['order_id'] . '.',
+                [
+                    'aktor'     => $actor,
+                    'referensi' => $order['order_id'],
+                    'metadata'  => [
+                        'sumber'     => $source,
+                        'diterima'   => $grossAmount,
+                        'seharusnya' => (int) $order['nominal'],
+                    ],
+                ]
             );
 
             return ['ok' => false, 'code' => 400, 'message' => 'Nominal tidak sesuai.', 'changed' => false];

@@ -32,6 +32,7 @@
             <a href="<?= site_url('admin') ?>" <?= $active === 'dashboard' ? 'aria-current="page"' : '' ?>>Ringkasan</a>
             <a href="<?= site_url('admin/pesanan') ?>" <?= $active === 'orders' ? 'aria-current="page"' : '' ?>>Pesanan</a>
             <a href="<?= site_url('admin/produk') ?>" <?= $active === 'products' ? 'aria-current="page"' : '' ?>>Produk</a>
+            <a href="<?= site_url('admin/log-aktivitas') ?>" <?= $active === 'activity' ? 'aria-current="page"' : '' ?>>Log Aktivitas</a>
             <a href="<?= site_url('admin/pengaturan') ?>" <?= $active === 'settings' ? 'aria-current="page"' : '' ?>>Pengaturan</a>
         </nav>
 

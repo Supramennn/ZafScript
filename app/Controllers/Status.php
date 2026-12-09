@@ -39,6 +39,12 @@ class Status extends BaseController
         $order = model(OrderModel::class)->findByOrderId($orderId);
 
         if ($order === null || ! hash_equals(strtolower($order['email']), $email)) {
+            $this->logActivity('keamanan', 'peringatan', 'status_gagal', 'Pemeriksaan status pesanan gagal.', [
+                'aktor'     => mask_email($email),
+                'referensi' => $orderId,
+                'metadata'  => ['alasan' => $order === null ? 'tidak_ditemukan' : 'email_tidak_cocok'],
+            ]);
+
             return $this->renderPublic('status/index', [
                 'order' => null,
                 'error' => 'Pesanan tidak ditemukan. Periksa nomor pesanan dan email, lalu coba lagi.',

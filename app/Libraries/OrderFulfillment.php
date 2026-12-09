@@ -45,6 +45,26 @@ class OrderFulfillment
             $payload
         );
 
+        $isManual = $source === 'admin';
+
+        (new ActivityLogger())->log(
+            'pesanan',
+            $isManual ? 'peringatan' : 'info',
+            $isManual ? 'pesanan_ditandai_lunas' : 'pembayaran_diterima',
+            $isManual
+                ? 'Pesanan ' . $order['order_id'] . ' ditandai dibayar manual oleh admin.'
+                : 'Pembayaran pesanan ' . $order['order_id'] . ' diterima dari ' . $this->sourceLabel($source) . '.',
+            [
+                'aktor'     => $isManual ? (string) ($payload['admin'] ?? 'Admin') : 'Sistem',
+                'referensi' => $order['order_id'],
+                'metadata'  => [
+                    'sumber'  => $source,
+                    'nominal' => (int) $order['nominal'],
+                    'metode'  => $order['payment_method'],
+                ],
+            ]
+        );
+
         (new OrderMailer())->sendAccess($fresh);
 
         return true;
@@ -74,6 +94,20 @@ class OrderFulfillment
             $payload
         );
 
+        if ($source !== 'cron') {
+            (new ActivityLogger())->log(
+                'pesanan',
+                'info',
+                'pesanan_kedaluwarsa',
+                'Pesanan ' . $order['order_id'] . ' kedaluwarsa sebelum pembayaran diterima.',
+                [
+                    'aktor'     => 'Sistem',
+                    'referensi' => $order['order_id'],
+                    'metadata'  => ['sumber' => $source],
+                ]
+            );
+        }
+
         return true;
     }
 
@@ -101,7 +135,29 @@ class OrderFulfillment
             $payload
         );
 
+        (new ActivityLogger())->log(
+            'pesanan',
+            'peringatan',
+            'pembayaran_gagal',
+            'Pembayaran pesanan ' . $order['order_id'] . ' gagal atau dibatalkan gateway.',
+            [
+                'aktor'     => 'Sistem',
+                'referensi' => $order['order_id'],
+                'metadata'  => ['sumber' => $source],
+            ]
+        );
+
         return true;
+    }
+
+    private function sourceLabel(string $source): string
+    {
+        return match ($source) {
+            'sandbox'      => 'simulasi sandbox',
+            'rekonsiliasi' => 'rekonsiliasi',
+            'admin'        => 'admin',
+            default        => 'webhook',
+        };
     }
 
     /**

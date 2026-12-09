@@ -30,6 +30,17 @@ class Cron extends BaseController
             }
         }
 
+        if ($orders !== []) {
+            $this->logActivity('sistem', $failed > 0 ? 'peringatan' : 'info', 'cron_retry_email', 'Cron mengirim ulang email akses yang gagal.', [
+                'aktor'    => 'Cron',
+                'metadata' => [
+                    'diproses' => count($orders),
+                    'terkirim' => $sent,
+                    'gagal'    => $failed,
+                ],
+            ]);
+        }
+
         return $this->response->setJSON([
             'ok'        => $failed === 0,
             'processed' => count($orders),
@@ -45,8 +56,21 @@ class Cron extends BaseController
         }
 
         $limit = min(25, max(1, (int) ($this->request->getGet('limit') ?? 10)));
+        $result = (new PaymentReconciler())->run($limit);
 
-        return $this->response->setJSON((new PaymentReconciler())->run($limit));
+        if (! $result['skipped'] && ($result['checked'] > 0 || $result['updated'] > 0 || $result['errors'] > 0)) {
+            $this->logActivity('sistem', $result['errors'] > 0 ? 'peringatan' : 'info', 'cron_rekonsiliasi', 'Rekonsiliasi pembayaran selesai dijalankan.', [
+                'aktor'    => 'Cron',
+                'metadata' => [
+                    'diperiksa'  => $result['checked'],
+                    'diperbarui' => $result['updated'],
+                    'error'      => $result['errors'],
+                    'timeout'    => $result['timed_out'],
+                ],
+            ]);
+        }
+
+        return $this->response->setJSON($result);
     }
 
     public function expireOrders(): ResponseInterface
@@ -65,6 +89,16 @@ class Cron extends BaseController
             }
         }
 
+        if ($orders !== []) {
+            $this->logActivity('sistem', 'info', 'cron_expire', 'Cron menandai pesanan yang sudah lewat masa bayar.', [
+                'aktor'    => 'Cron',
+                'metadata' => [
+                    'diproses'    => count($orders),
+                    'kedaluwarsa' => $expired,
+                ],
+            ]);
+        }
+
         return $this->response->setJSON([
             'ok'        => true,
             'processed' => count($orders),
@@ -77,6 +111,10 @@ class Cron extends BaseController
         $secret = trim((string) env('CRON_SECRET', ''));
 
         if ($secret === '') {
+            $this->logActivity('keamanan', 'bahaya', 'cron_secret_kosong', 'Endpoint cron dipanggil tetapi CRON_SECRET belum diatur.', [
+                'aktor' => 'Cron',
+            ]);
+
             return $this->response->setStatusCode(503)->setJSON([
                 'ok'      => false,
                 'message' => 'CRON_SECRET belum diatur.',
@@ -84,6 +122,10 @@ class Cron extends BaseController
         }
 
         if (! hash_equals($secret, $this->providedSecret())) {
+            $this->logActivity('keamanan', 'peringatan', 'cron_ditolak', 'Token cron tidak valid.', [
+                'aktor' => 'Cron',
+            ]);
+
             return $this->response->setStatusCode(403)->setJSON([
                 'ok'      => false,
                 'message' => 'Token cron tidak valid.',

@@ -2,6 +2,7 @@
 
 namespace App\Filters;
 
+use App\Libraries\ActivityLogger;
 use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -38,6 +39,22 @@ class ThrottleRequests implements FilterInterface
             ->setStatusCode(429)
             ->setHeader('Retry-After', (string) $retry)
             ->setHeader('Cache-Control', 'no-store');
+
+        (new ActivityLogger())->log(
+            'keamanan',
+            'peringatan',
+            'rate_limit',
+            'Batas percobaan terlampaui pada endpoint ' . $bucket . '.',
+            [
+                'aktor'    => 'Pengunjung',
+                'metadata' => [
+                    'bucket'      => $bucket,
+                    'batas'       => $limit,
+                    'jendela'     => $window,
+                    'retry_after' => $retry,
+                ],
+            ]
+        );
 
         $response = (new SecurityHeaders())->after($request, $response);
 
