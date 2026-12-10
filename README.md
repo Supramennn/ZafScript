@@ -2,7 +2,7 @@
 
 Website penjualan template **Apps Script** milik **ZafScript** berbasis CodeIgniter 4. Pembeli memilih produk, membayar lewat gateway, lalu menerima invoice dan link akses lewat email setelah pembayaran terverifikasi.
 
-Proyek ini dikembangkan oleh **Nexus Diji**. Nama usaha default adalah **ZafScript** dan bisa diganti lewat `STORE_NAME`.
+Proyek ini dikembangkan oleh **Nexus Diji**. Nama usaha adalah **ZafScript**.
 
 ## Status
 
