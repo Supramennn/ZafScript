@@ -37,6 +37,21 @@ final class SeoTest extends CIUnitTestCase
         );
     }
 
+    public function testProductImageUrlConvertsGoogleDriveShareLink(): void
+    {
+        $this->assertSame(
+            'https://drive.google.com/uc?export=view&id=sample_file_id-123',
+            product_image_url('https://drive.google.com/file/d/sample_file_id-123/view?usp=sharing')
+        );
+    }
+
+    public function testProductImageUrlKeepsDirectImageUrls(): void
+    {
+        $url = 'https://images.example.test/product.jpg';
+
+        $this->assertSame($url, product_image_url($url));
+    }
+
     public function testBreadcrumbSchemaKeepsOrderAndSkipsEmptyItems(): void
     {
         $schema = seo_breadcrumb_schema([

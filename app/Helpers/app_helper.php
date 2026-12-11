@@ -16,6 +16,29 @@ if (! function_exists('asset_url')) {
     }
 }
 
+if (! function_exists('product_image_url')) {
+    function product_image_url(?string $image): string
+    {
+        $image = trim((string) $image);
+
+        if ($image === '') {
+            return '';
+        }
+
+        $parts = parse_url($image);
+
+        if (
+            is_array($parts)
+            && strtolower((string) ($parts['host'] ?? '')) === 'drive.google.com'
+            && preg_match('~^/file/d/([A-Za-z0-9_-]+)(?:/|$)~', (string) ($parts['path'] ?? ''), $matches) === 1
+        ) {
+            return 'https://drive.google.com/uc?export=view&id=' . $matches[1];
+        }
+
+        return preg_match('#^https?://#i', $image) === 1 ? $image : base_url($image);
+    }
+}
+
 if (! function_exists('store')) {
     function store(): Store
     {

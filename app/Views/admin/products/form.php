@@ -88,7 +88,7 @@ $dateInput = static function (string $key, ?array $product): string {
                 <div class="field<?= $fieldWrap('gambar') ?>">
                     <label for="gambar">URL gambar produk</label>
                     <input type="url" id="gambar" name="gambar" value="<?= esc(old('gambar', $product['gambar'] ?? '')) ?>" placeholder="https://...">
-                    <span class="hint">Opsional. Gunakan gambar lanskap minimal 1200 piksel lebar.</span>
+                    <span class="hint">Opsional. Tautan berbagi Google Drive diproses otomatis. Pastikan akses file diatur ke siapa saja yang memiliki link.</span>
                     <?= $fieldErr('gambar') ?>
                 </div>
             </section>

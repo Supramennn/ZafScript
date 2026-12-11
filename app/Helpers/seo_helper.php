@@ -163,13 +163,7 @@ if (! function_exists('seo_product_image')) {
      */
     function seo_product_image(array $product): string
     {
-        $image = trim((string) ($product['gambar'] ?? ''));
-
-        if ($image === '') {
-            return '';
-        }
-
-        return preg_match('#^https?://#i', $image) === 1 ? $image : base_url($image);
+        return product_image_url((string) ($product['gambar'] ?? ''));
     }
 }
 
