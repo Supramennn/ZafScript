@@ -40,8 +40,16 @@ final class SeoTest extends CIUnitTestCase
     public function testProductImageUrlConvertsGoogleDriveShareLink(): void
     {
         $this->assertSame(
-            'https://drive.google.com/uc?export=view&id=sample_file_id-123',
+            'https://drive.google.com/thumbnail?id=sample_file_id-123&sz=w1600',
             product_image_url('https://drive.google.com/file/d/sample_file_id-123/view?usp=sharing')
+        );
+    }
+
+    public function testProductImageUrlConvertsGoogleDriveUcUrl(): void
+    {
+        $this->assertSame(
+            'https://drive.google.com/thumbnail?id=sample_file_id-123&sz=w1600',
+            product_image_url('https://drive.google.com/uc?export=view&id=sample_file_id-123')
         );
     }
 

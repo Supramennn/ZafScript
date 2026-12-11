@@ -27,12 +27,20 @@ if (! function_exists('product_image_url')) {
 
         $parts = parse_url($image);
 
-        if (
-            is_array($parts)
-            && strtolower((string) ($parts['host'] ?? '')) === 'drive.google.com'
-            && preg_match('~^/file/d/([A-Za-z0-9_-]+)(?:/|$)~', (string) ($parts['path'] ?? ''), $matches) === 1
-        ) {
-            return 'https://drive.google.com/uc?export=view&id=' . $matches[1];
+        if (is_array($parts) && strtolower((string) ($parts['host'] ?? '')) === 'drive.google.com') {
+            $path   = (string) ($parts['path'] ?? '');
+            $fileId = '';
+
+            if (preg_match('~^/file/d/([A-Za-z0-9_-]+)(?:/|$)~', $path, $matches) === 1) {
+                $fileId = $matches[1];
+            } elseif (in_array($path, ['/uc', '/thumbnail', '/open'], true)) {
+                parse_str((string) ($parts['query'] ?? ''), $query);
+                $fileId = is_string($query['id'] ?? null) ? $query['id'] : '';
+            }
+
+            if ($fileId !== '' && preg_match('/^[A-Za-z0-9_-]+$/', $fileId) === 1) {
+                return 'https://drive.google.com/thumbnail?id=' . rawurlencode($fileId) . '&sz=w1600';
+            }
         }
 
         return preg_match('#^https?://#i', $image) === 1 ? $image : base_url($image);
